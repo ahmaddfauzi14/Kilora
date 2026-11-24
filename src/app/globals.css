@@ -1,26 +1,1332 @@
 @import "tailwindcss";
 
+/* Tema terang dan gelap, dikendalikan atribut data-theme */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-purple: #3770ee;
+  --primary-cyan: #a5f3fc;
+  --primary-blue: #2c62d8;
+
+  /* Default: Dark Mode memakai palet logo Kilora (#3770EE, #2C62D8, #235DDF, #A5F3FC, #0F172A) */
+  color-scheme: dark;
+  --background: #061024;
+  --foreground: #f8fafc;
+  --text-secondary: #94a3b8;
+  --primary: #3770ee;
+  --primary-foreground: #ffffff;
+  --secondary: #0f172a;
+  --secondary-foreground: #f8fafc;
+  --destructive: #ef4444;
+  --accent: #164e63;
+  --accent-foreground: #a5f3fc;
+  --muted: #0b162a;
+  --input: rgb(255 255 255 / 0.18);
+  --ring: #a5f3fc;
+
+  --scrollbar-track: #071229;
+  --scrollbar-thumb: rgb(55 112 238 / 0.55);
+  --accent-ui: #3770ee;
+
+  --glass-panel-bg: linear-gradient(
+    135deg var(--in-oklab),
+    rgb(10 22 48 / 0.72) 0%,
+    rgb(15 28 60 / 0.6) 55%,
+    rgb(12 26 52 / 0.66) 100%
+  );
+  --glass-card-bg: linear-gradient(
+    145deg var(--in-oklab),
+    rgb(12 24 52 / 0.66) 0%,
+    rgb(9 19 42 / 0.56) 100%
+  );
+  --glass-nav-bg: linear-gradient(
+    180deg var(--in-oklab),
+    rgb(7 15 34 / 0.96) 0%,
+    rgb(10 20 44 / 0.92) 100%
+  );
+  --glass-input-bg: rgb(9 19 42 / 0.72);
+  --glass-border: rgb(165 243 252 / 0.16);
+  --glass-nav-border: rgb(165 243 252 / 0.16);
+  --glass-drop-shadow: 0 22px 48px -18px rgb(0 0 0 / 0.66), 0 0 16px rgb(55 112 238 / 0.18);
+  --glass-card-drop-shadow: 0 16px 38px -16px rgb(0 0 0 / 0.58), 0 0 14px rgb(44 98 216 / 0.16);
+  --glass-specular-shadow:
+    inset 3px 3px 0.5px -3.5px rgb(255 255 255 / 0.18),
+    inset -3px -3px 0.5px -3.5px rgb(255 255 255 / 0.68),
+    inset 1px 1px 1px -0.5px rgb(255 255 255 / 0.42),
+    inset -1px -1px 1px -0.5px rgb(255 255 255 / 0.34),
+    inset 0 0 8px 4px rgb(255 255 255 / 0.07),
+    inset 0 0 2px 2px rgb(255 255 255 / 0.04);
+  --glass-nav-shadow:
+    0 10px 34px -16px rgb(0 0 0 / 0.72),
+    inset 0 -1px 0 0 rgb(255 255 255 / 0.22);
+
+  --dialog-backdrop: rgb(3 6 18 / 0.72);
+  --field-focus-ring: rgb(6 182 212 / 0.24);
+  --field-invalid-bg: rgb(127 29 29 / 0.35);
+  --field-invalid-text: #fca5a5;
+  --spinner-track: rgb(255 255 255 / 0.14);
+
+  --table-bg: rgb(13 18 38 / 0.58);
+  --table-head-bg: rgb(18 25 52 / 0.94);
+  --table-head-text: #67e8f9;
+  --table-row-text: #e2e8f0;
+  --table-th-sticky-bg: rgb(15 22 46 / 0.9);
+  --table-row-hover: rgb(255 255 255 / 0.06);
+  --table-border: rgb(255 255 255 / 0.1);
+  --table-card-bg: rgb(17 24 48 / 0.65);
+
+  --in-oklab: ;
+}
+
+/* Light Mode: palet biru logo Kilora (#3770EE, #2C62D8, #235DDF, #A5F3FC, #0F172A) */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #e5efff;
+  --foreground: #0f172a;
+  --text-secondary: #334155;
+  --primary: #235ddf;
+  --primary-foreground: #ffffff;
+  --secondary: #dbeafe;
+  --secondary-foreground: #0f172a;
+  --destructive: #dc2626;
+  --accent: #a5f3fc;
+  --accent-foreground: #0f172a;
+  --muted: #dbeafe;
+  --input: rgb(35 93 223 / 0.22);
+  --ring: #2c62d8;
+
+  --scrollbar-track: #dbeafe;
+  --scrollbar-thumb: rgb(44 98 216 / 0.45);
+  --accent-ui: #235ddf;
+
+  --glass-panel-bg: linear-gradient(
+    135deg var(--in-oklab),
+    rgb(255 255 255 / 0.58) 0%,
+    rgb(232 242 255 / 0.46) 55%,
+    rgb(220 245 255 / 0.5) 100%
+  );
+  --glass-card-bg: linear-gradient(
+    145deg var(--in-oklab),
+    rgb(255 255 255 / 0.54) 0%,
+    rgb(232 242 255 / 0.42) 100%
+  );
+  --glass-nav-bg: linear-gradient(
+    180deg var(--in-oklab),
+    rgb(245 249 255 / 0.94) 0%,
+    rgb(232 242 255 / 0.88) 100%
+  );
+  --glass-input-bg: rgb(255 255 255 / 0.84);
+  --glass-border: rgb(44 98 216 / 0.22);
+  --glass-nav-border: rgb(44 98 216 / 0.18);
+  --glass-drop-shadow: 0 22px 48px -18px rgb(15 23 42 / 0.18), 0 0 18px rgb(55 112 238 / 0.18);
+  --glass-card-drop-shadow: 0 16px 36px -16px rgb(15 23 42 / 0.14), 0 0 14px rgb(44 98 216 / 0.14);
+  --glass-specular-shadow:
+    inset 3px 3px 0.5px -3px rgb(0 0 0 / 0.26),
+    inset -3px -3px 0.5px -3px rgb(0 0 0 / 0.2),
+    inset 1px 1px 1px -0.5px rgb(255 255 255 / 0.95),
+    inset -1px -1px 1px -0.5px rgb(0 0 0 / 0.12),
+    inset 0 0 8px 4px rgb(255 255 255 / 0.45),
+    inset 0 0 2px 2px rgb(255 255 255 / 0.22);
+  --glass-nav-shadow:
+    0 10px 30px -16px rgb(30 41 59 / 0.14),
+    inset 0 -1px 0 0 rgb(255 255 255 / 0.9);
+
+  --dialog-backdrop: rgb(15 23 42 / 0.35);
+  --field-focus-ring: rgb(8 145 178 / 0.22);
+  --field-invalid-bg: rgb(254 226 226 / 0.72);
+  --field-invalid-text: #b91c1c;
+  --spinner-track: rgb(15 23 42 / 0.12);
+
+  --table-bg: rgb(255 255 255 / 0.68);
+  --table-head-bg: rgb(248 250 252 / 0.95);
+  --table-head-text: #0e7490;
+  --table-row-text: #1e293b;
+  --table-th-sticky-bg: rgb(248 250 252 / 0.94);
+  --table-row-hover: rgb(15 23 42 / 0.04);
+  --table-border: rgb(15 23 42 / 0.1);
+  --table-card-bg: rgb(255 255 255 / 0.78);
+}
+
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  accent-color: var(--accent-ui);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scroll-padding-top: 5.25rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+/* Memakai text-wrap-style agar tidak menimpa utilitas whitespace-nowrap. */
+h1,
+h2,
+h3 {
+  text-wrap-style: balance;
+}
+
+p,
+li {
+  text-wrap-style: pretty;
+}
+
+/* Scroll halus untuk tautan jangkar, tabel, dan drawer. Saat berpindah halaman
+   posisi tetap langsung ke atas lewat atribut data-scroll-behavior pada <html>. */
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  dialog,
+  .vt-konten,
+  .table-wrapper {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Transisi perpindahan halaman (lihat components/TransisiHalaman.jsx) */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.halaman) {
+  animation: halaman-keluar 0.2s ease-in both;
+}
+
+::view-transition-new(.halaman) {
+  animation: halaman-masuk 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both;
+}
+
+@keyframes halaman-keluar {
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.99);
+  }
+}
+
+@keyframes halaman-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.985);
+  }
+}
+
+/* Sidebar, panel kanan, dan header diam di tempat; hanya isi panel yang bergerak.
+   Nama view-transition hanya dipasang selama transisi agar efek kaca tidak berubah. */
+:root:active-view-transition .vt-sidebar {
+  view-transition-name: kilora-sidebar;
+}
+
+:root:active-view-transition .vt-panel {
+  view-transition-name: kilora-panel;
+}
+
+:root:active-view-transition .vt-header {
+  view-transition-name: kilora-header;
+}
+
+:root:active-view-transition .vt-konten {
+  view-transition-name: kilora-konten;
+}
+
+::view-transition-group(kilora-sidebar),
+::view-transition-group(kilora-panel) {
+  z-index: 2;
+  animation: none;
+}
+
+::view-transition-group(kilora-header),
+::view-transition-group(kilora-konten) {
+  z-index: 3;
+  animation: none;
+}
+
+/* Potret lama kerangka disembunyikan agar judul lama tidak menumpuk dengan yang baru */
+::view-transition-old(kilora-sidebar),
+::view-transition-old(kilora-panel),
+::view-transition-old(kilora-header) {
+  display: none;
+}
+
+::view-transition-new(kilora-sidebar),
+::view-transition-new(kilora-panel),
+::view-transition-new(kilora-header) {
+  animation: none;
+}
+
+::view-transition-old(kilora-konten) {
+  animation: halaman-keluar 0.2s ease-in both;
+}
+
+::view-transition-new(kilora-konten) {
+  animation: halaman-masuk 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both;
+}
+
+/* Masuk ke atau keluar dari sistem: kerangka ikut memudar, potret lamanya dipulihkan */
+::view-transition-old(kilora-sidebar):only-child,
+::view-transition-old(kilora-panel):only-child,
+::view-transition-old(kilora-header):only-child {
+  display: block;
+  animation: halaman-keluar 0.2s ease-in both;
+}
+
+::view-transition-new(kilora-sidebar):only-child,
+::view-transition-new(kilora-panel):only-child,
+::view-transition-new(kilora-header):only-child {
+  animation: halaman-masuk 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Grid kartu sejajar antar saudara memakai subgrid (modern-web-guidance: card + css-layout) */
+.subgrid-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  grid-auto-rows: auto;
+  gap: 1rem;
+}
+
+.subgrid-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .subgrid-card-list {
+    grid-auto-rows: auto auto 1fr;
+  }
+
+  .subgrid-card {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0.375rem;
+  }
+}
+
+/* Model Liquid Glass pada card & panel: refraksi SVG (#kilora-card-glass) + bevel spekular berlapis.
+   Penting: tulis -webkit-backdrop-filter SEBELUM backdrop-filter. Bila urutannya
+   dibalik, hasil build membuang properti standar sehingga blur hilang di Chrome. */
+.glass-panel,
+.glass-card {
+  isolation: isolate;
+  border: 1px solid var(--glass-border);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel {
+  box-shadow: var(--glass-drop-shadow);
+}
+
+.glass-card {
+  box-shadow: var(--glass-card-drop-shadow);
+}
+
+.glass-panel:not(dialog):not(.sticky):not(.fixed):not(.absolute),
+.glass-card:not(dialog):not(.sticky):not(.fixed):not(.absolute) {
+  position: relative;
+}
+
+.glass-panel::before,
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-backdrop-filter: url("#kilora-card-glass");
+  backdrop-filter: url("#kilora-card-glass");
+}
+
+.glass-panel::after,
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--glass-panel-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
+  box-shadow: var(--glass-specular-shadow);
+}
+
+.glass-card::after {
+  background: var(--glass-card-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(165%);
+}
+
+.glass-nav {
+  background: var(--glass-nav-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+  border-bottom: 1px solid var(--glass-nav-border);
+  box-shadow: var(--glass-nav-shadow);
+}
+
+/* Navbar yang berubah menjadi melayang saat halaman digulir. Latar kacanya digambar
+   di ::before sehingga tinggi header tetap dan isi halaman tidak bergeser. */
+.nav-apung {
+  --apung-x: 0.5rem;
+}
+
+@media (width >= 40rem) {
+  .nav-apung {
+    --apung-x: 0.75rem;
+  }
+}
+
+.nav-apung::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass-nav-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid transparent;
+  border-bottom-color: var(--glass-nav-border);
+  border-radius: 0;
+  box-shadow: var(--glass-nav-shadow);
+}
+
+.nav-apung[data-apung="true"]::before {
+  inset: 0.5rem var(--apung-x);
+  border-color: var(--glass-nav-border);
+  border-radius: 1.25rem;
+  box-shadow: var(--glass-drop-shadow), var(--glass-nav-shadow);
+}
+
+/* Di layar lebar, navbar beranda melayang selebar isi halaman */
+.nav-apung-tengah[data-apung="true"]::before {
+  inset-inline: max(var(--apung-x), calc((100% - 72rem) / 2));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-apung::before {
+    transition: inset 0.3s ease, border-radius 0.3s ease, border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+}
+
+/* Menu samping tablet/mobile: meluncur dari kiri sementara latar belakangnya memudar.
+   display dan overlay ikut ditransisikan agar animasi tutup juga terlihat. */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-nav {
+    translate: calc(-100% - 1rem) 0;
+    transition: translate 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.42s allow-discrete, overlay 0.42s allow-discrete;
+  }
+
+  .drawer-nav[open] {
+    translate: 0 0;
+  }
+
+  .drawer-nav::backdrop {
+    opacity: 0;
+    transition: opacity 0.42s ease, display 0.42s allow-discrete, overlay 0.42s allow-discrete;
+  }
+
+  .drawer-nav[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .drawer-nav[open] {
+      translate: calc(-100% - 1rem) 0;
+    }
+
+    .drawer-nav[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+.glass-input {
+  background: var(--glass-input-bg);
+  color: var(--foreground);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Mencegah scroll halaman di belakang modal dialog */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: var(--dialog-backdrop);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Utilitas aksesibilitas tersembunyi visual namun terbaca screen reader */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Indikator fokus konsisten berkontras tinggi */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Validasi form hanya setelah interaksi (:user-invalid / fallback) */
+.field-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 44px;
+  color: var(--foreground);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Placeholder (termasuk format tanggal yang masih kosong) sengaja kecil dan samar
+   agar tidak terbaca seperti isian sungguhan. */
+input::placeholder,
+textarea::placeholder {
+  color: color-mix(in srgb, var(--text-secondary) 55%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.field-input[data-kosong]:not(:focus) {
+  color: color-mix(in srgb, var(--text-secondary) 55%, transparent);
+  font-size: 0.8125rem;
+}
+
+/* ---------- Dropdown ---------- */
+
+/* Dasar untuk semua browser: panah yang seragam. */
+select.field-input {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+
+select.field-input option {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Browser yang mendukung select kustom: daftar pilihannya ikut bergaya kaca */
+@supports (appearance: base-select) {
+  select.field-input,
+  select.field-input::picker(select) {
+    appearance: base-select;
+  }
+
+  select.field-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+    /* Teks panjang dibungkus ke baris berikut agar panah tidak terdorong keluar. */
+    white-space: normal;
+    text-align: start;
+    padding-inline-end: 0.75rem;
+    background-image: none;
+  }
+
+  select.field-input::picker-icon {
+    content: '';
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    margin-inline-start: auto;
+    background: var(--text-secondary);
+    opacity: 0.7;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate 0.2s ease;
+  }
+
+  select.field-input:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select.field-input::picker(select) {
+    min-width: anchor-size(width);
+    max-width: min(34rem, calc(100vw - 2rem));
+    max-height: min(18rem, 50dvh);
+    overflow-y: auto;
+    margin-block: 0.375rem;
+    padding: 0.375rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 0.875rem;
+    color: var(--foreground);
+    background: color-mix(in srgb, var(--background) 55%, white);
+    box-shadow: 0 18px 40px -12px rgb(15 23 42 / 0.28);
+    opacity: 0;
+    translate: 0 -0.25rem;
+    transition:
+      opacity 0.16s ease,
+      translate 0.16s ease,
+      display 0.16s allow-discrete,
+      overlay 0.16s allow-discrete;
+  }
+
+  :root[data-theme='dark'] select.field-input::picker(select) {
+    background: color-mix(in srgb, var(--background) 90%, white);
+    box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.6);
+  }
+
+  select.field-input:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    select.field-input:open::picker(select) {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+
+  select.field-input option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 40px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.6rem;
+    background: transparent;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  select.field-input option:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--ring) 12%, transparent);
+    outline: none;
+  }
+
+  select.field-input option:checked {
+    background: color-mix(in srgb, var(--ring) 18%, transparent);
+    font-weight: 600;
+  }
+
+  select.field-input option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--ring);
+  }
+
+  select.field-input option:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+.field-input:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px var(--field-focus-ring);
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #ef4444;
+  background-color: var(--field-invalid-bg);
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) ~ .field-error {
+  display: block;
+}
+
+.field-error {
+  display: none;
+  color: var(--field-invalid-text);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+/* Popover & Toast top-layer styling */
+[popover].kilora-toast {
+  inset: auto;
+  margin: 0;
+  position: fixed;
+  inset-block-end: 1.25rem;
+  inset-inline-end: 1.25rem;
+  max-inline-size: min(26rem, calc(100dvw - 2rem));
+  opacity: 0;
+  translate: 0 0.75rem;
+  transition: opacity 0.18s ease, translate 0.18s ease, display 0.18s ease, overlay 0.18s ease;
+  transition-behavior: allow-discrete;
+}
+
+[popover].kilora-toast:is(:popover-open, .\:popover-open) {
+  display: flex;
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  [popover].kilora-toast:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@supports not selector(:popover-open) {
+  [popover].kilora-toast:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [popover].kilora-toast {
+    transition: none;
+    translate: 0 0;
+  }
+}
+
+/* Native <progress> spinner untuk loading screen 3D (modern-web-guidance: spinner) */
+@property --arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --progress-dash-animation {
+  syntax: "*";
+  inherits: false;
+  initial-value: , progress-dash 2.4s ease-in-out infinite;
+}
+
+progress.loading-spinner:indeterminate::-webkit-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate {
+  --_from: calc(90deg + var(--arc-start, 0deg));
+  --_to: calc(90deg + var(--arc-end, 160deg));
+  --size: 46px;
+  --thickness: 3.5px;
+  --spinner-color: var(--ring);
+  --track-color: var(--spinner-track);
+  --spinner-duration: 1.2s;
+  --_used-spinner-duration: var(--spinner-duration);
+
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  appearance: none;
+  background: conic-gradient(
+      from var(--_from),
+      var(--spinner-color) calc(var(--_to) - var(--_from)),
+      transparent 0
+    )
+    var(--track-color);
+
+  @supports (background-clip: border-area) {
+    background-clip: border-area;
+    border: var(--thickness) solid transparent;
+    background-origin: border-box;
+  }
+
+  @supports not (background-clip: border-area) {
+    --clip-boundary: calc(100% - var(--thickness));
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--clip-boundary),
+      black var(--clip-boundary)
+    );
+    border: 0;
+  }
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
+
+  animation:
+    progress-spin var(--_used-spinner-duration) linear infinite
+    var(--progress-dash-animation, );
+}
+
+@keyframes progress-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes progress-dash {
+  from {
+    --arc-start: 0deg;
+    --arc-end: 8deg;
+  }
+  50% {
+    --arc-start: 100deg;
+    --arc-end: 356deg;
+  }
+  to {
+    --arc-start: 360deg;
+    --arc-end: 368deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.loading-spinner:indeterminate {
+    --_used-spinner-duration: 6s;
+    --progress-dash-animation: ;
+    --arc-end: 160deg;
+  }
+}
+
+/* Indikator progres scroll native CSS (modern-web-guidance: scroll-progress-indicator) */
+.scroll-progress-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 60;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #235ddf 0%, #3770ee 55%, #a5f3fc 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress-bar {
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Animasi indikator scroll lembut hanya bila motion diizinkan */
+.scroll-cue-dot {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: cue-float 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes cue-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+/* Tombol glass seragam. Diletakkan di layer components agar utilitas ukuran dan
+   tata letak tetap bisa menimpanya. */
+@layer components {
+  .tombol {
+    --tombol-latar: rgb(255 255 255 / 0.09);
+    --tombol-garis: rgb(255 255 255 / 0.2);
+    --tombol-teks: #e2e8f0;
+    --tombol-bayang: rgb(0 0 0 / 0.55);
+    --tombol-kilap: 0.28;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    text-align: center;
+    border: 1px solid var(--tombol-garis);
+    border-radius: 9999px;
+    background: var(--tombol-latar);
+    color: var(--tombol-teks);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / var(--tombol-kilap)),
+      inset 0 -1px 1px rgb(0 0 0 / 0.1),
+      0 6px 14px -8px var(--tombol-bayang);
+  }
+
+  /* :where menjaga bobot selektor tetap rendah agar warna varian menang */
+  :where(:root[data-theme='light']) .tombol {
+    --tombol-latar: rgb(255 255 255 / 0.62);
+    --tombol-garis: rgb(44 98 216 / 0.24);
+    --tombol-teks: #1e293b;
+    --tombol-bayang: rgb(44 98 216 / 0.35);
+    --tombol-kilap: 0.9;
+  }
+
+  .tombol.tombol-utama {
+    --tombol-latar: linear-gradient(100deg, rgb(35 93 223 / 0.95), rgb(55 112 238 / 0.9) 60%, rgb(14 165 233 / 0.88));
+    --tombol-garis: rgb(165 243 252 / 0.45);
+    --tombol-teks: #fff;
+    --tombol-bayang: rgb(55 112 238 / 0.7);
+    --tombol-kilap: 0.45;
+  }
+
+  .tombol.tombol-aksen {
+    --tombol-latar: rgb(34 211 238 / 0.14);
+    --tombol-garis: rgb(103 232 249 / 0.38);
+    --tombol-teks: #a5f3fc;
+  }
+
+  .tombol.tombol-bahaya {
+    --tombol-latar: rgb(244 63 94 / 0.18);
+    --tombol-garis: rgb(251 113 133 / 0.42);
+    --tombol-teks: #fecdd3;
+  }
+
+  .tombol.tombol-peringatan {
+    --tombol-latar: rgb(245 158 11 / 0.18);
+    --tombol-garis: rgb(251 191 36 / 0.42);
+    --tombol-teks: #fde68a;
+  }
+
+  .tombol.tombol-sukses {
+    --tombol-latar: rgb(16 185 129 / 0.18);
+    --tombol-garis: rgb(52 211 153 / 0.42);
+    --tombol-teks: #a7f3d0;
+  }
+
+  /* Konfirmasi tindakan merusak: merah pekat */
+  .tombol.tombol-hapus {
+    --tombol-latar: linear-gradient(100deg, rgb(190 18 60 / 0.95), rgb(225 29 72 / 0.9));
+    --tombol-garis: rgb(254 205 211 / 0.45);
+    --tombol-teks: #fff;
+    --tombol-bayang: rgb(225 29 72 / 0.6);
+    --tombol-kilap: 0.35;
+  }
+
+  :root[data-theme='light'] .tombol.tombol-aksen { --tombol-latar: rgb(6 182 212 / 0.13); --tombol-garis: rgb(8 145 178 / 0.35); --tombol-teks: #155e75; }
+  :root[data-theme='light'] .tombol.tombol-bahaya { --tombol-latar: rgb(244 63 94 / 0.11); --tombol-garis: rgb(225 29 72 / 0.32); --tombol-teks: #9f1239; }
+  :root[data-theme='light'] .tombol.tombol-peringatan { --tombol-latar: rgb(245 158 11 / 0.15); --tombol-garis: rgb(217 119 6 / 0.38); --tombol-teks: #854d0e; }
+  :root[data-theme='light'] .tombol.tombol-sukses { --tombol-latar: rgb(16 185 129 / 0.13); --tombol-garis: rgb(5 150 105 / 0.35); --tombol-teks: #065f46; }
+
+  .tombol:hover:not(:disabled) {
+    filter: brightness(1.12);
+    translate: 0 -1px;
+  }
+
+  :root[data-theme='light'] .tombol:hover:not(:disabled) {
+    filter: brightness(0.97) saturate(1.15);
+  }
+
+  .tombol:active:not(:disabled) {
+    translate: 0 0;
+    scale: 0.98;
+  }
+
+  .tombol:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tombol {
+      transition: translate 0.2s ease, scale 0.15s ease, filter 0.2s ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tombol {
+      border-color: ButtonText;
+    }
+
+    .tombol.tombol-utama {
+      border-width: 2px;
+    }
+  }
+}
+
+/* Tabel responsif dengan container query & sticky header. */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  background: var(--table-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--glass-card-drop-shadow), var(--glass-specular-shadow);
+}
+
+.kilora-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+}
+
+.kilora-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--table-head-bg);
+}
+
+.kilora-table th {
+  text-align: start;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--table-head-text);
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid var(--table-border);
+  white-space: nowrap;
+}
+
+.kilora-table td {
+  padding: 0.75rem 0.875rem;
+  border-bottom: 1px solid var(--table-border);
+  vertical-align: middle;
+  color: var(--table-row-text);
+}
+
+/* Judul dan isi kolom memakai garis tepi yang sama; ukuran huruf baris seragam */
+@container (width >= 820px) {
+  .kilora-table tr > :first-child {
+    padding-inline-start: 1rem;
+  }
+
+  .kilora-table tr > :last-child {
+    padding-inline-end: 1rem;
+  }
+}
+
+.kilora-table tbody th {
+  font-size: inherit;
+  vertical-align: middle;
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--table-th-sticky-bg);
+  font-weight: 600;
+  color: var(--foreground);
+  border-bottom: 1px solid var(--table-border);
+}
+
+.kilora-table tbody tr:hover td,
+.kilora-table tbody tr:hover th {
+  background: var(--table-row-hover);
+}
+
+/* Tabel di dalam card: memakai kaca milik card, bukan kaca sendiri. */
+.table-wrapper.table-menyatu {
+  border-radius: 1rem;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.table-menyatu .kilora-table th,
+.table-menyatu .kilora-table td {
+  padding-inline: 0.625rem;
+}
+
+/* Judul kolom rata kanan mengikuti isinya */
+.kilora-table th.text-end {
+  text-align: end;
+}
+
+/* Mode tabel: kolom pertama menyatu dengan baris lain, tanpa blok warna tersendiri */
+@container (width >= 600px) {
+  .table-wrapper .kilora-table tbody th {
+    position: static;
+    background: transparent;
+  }
+
+  .table-wrapper .kilora-table tbody tr:hover th {
+    background: var(--table-row-hover);
+  }
+}
+
+/* Lebar tanggung (tablet atau laptop kecil): semua tabel dirapatkan agar kolomnya muat */
+@container (600px <= width < 820px) {
+  .table-wrapper .kilora-table {
+    font-size: 0.8125rem;
+  }
+
+  .table-wrapper .kilora-table th,
+  .table-wrapper .kilora-table td {
+    padding-inline: 0.375rem;
+  }
+
+  .table-wrapper .kilora-table thead th {
+    white-space: normal;
+  }
+}
+
+@container (600px <= width < 680px) {
+  .table-wrapper .kilora-table th,
+  .table-wrapper .kilora-table td {
+    padding-inline: 0.25rem;
+  }
+}
+
+/* Kolom paling tepi tetap diberi jarak dari bingkai tabel (lebar tanggung) */
+@container (600px <= width < 820px) {
+  .table-wrapper .kilora-table tr > :first-child {
+    padding-inline-start: 0.75rem;
+  }
+
+  .table-wrapper .kilora-table tr > :last-child {
+    padding-inline-end: 0.75rem;
+  }
+}
+
+/* Tabel longgar: ruang napas lebih lapang dan jarak tepi yang sejajar */
+@container (width >= 600px) {
+  .table-wrapper.table-longgar .kilora-table tr > * {
+    padding: 1rem 0.75rem;
+    line-height: 1.4;
+  }
+
+  .table-wrapper.table-longgar .kilora-table thead th {
+    padding-block: 0.875rem;
+  }
+
+  .table-wrapper.table-longgar .kilora-table tr > :first-child {
+    padding-inline-start: 1.25rem;
+  }
+
+  .table-wrapper.table-longgar .kilora-table tr > :last-child {
+    padding-inline-end: 1.25rem;
+  }
+
+  /* Garis baris terakhir sudah diwakili bingkai tabel */
+  .table-wrapper.table-longgar .kilora-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+}
+
+@container (width < 600px) {
+  .kilora-table,
+  .kilora-table thead,
+  .kilora-table tbody,
+  .kilora-table tr,
+  .kilora-table th,
+  .kilora-table td {
+    display: block;
+  }
+
+  .kilora-table thead {
+    display: none;
+  }
+
+  .kilora-table tbody {
+    padding: 0.75rem;
+  }
+
+  .kilora-table tbody tr {
+    margin-block-end: 0.875rem;
+    border: 1px solid var(--table-border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--table-card-bg);
+  }
+
+  .kilora-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    background: var(--table-head-bg);
+    padding: 0.65rem 0.875rem;
+    border-bottom: 1px solid var(--table-border);
+  }
+
+  .kilora-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.875rem;
+    border-bottom: 1px solid var(--table-border);
+    text-align: end;
+  }
+
+  /* Label boleh turun baris di spasi, tetapi kata tidak dipecah di tengah */
+  .kilora-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: start;
+  }
+
+  .kilora-table tbody td:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .glass-panel,
+  .glass-card,
+  .glass-nav,
+  .nav-apung::before,
+  .table-wrapper {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    backdrop-filter: none;
+  }
+
+  .glass-panel::before,
+  .glass-panel::after,
+  .glass-card::before,
+  .glass-card::after {
+    display: none;
+  }
+
+  [aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Balon ucapan maskot Kilo di beranda */
+.maskot-ucapan::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -6px;
+  inset-inline-start: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  rotate: 45deg;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: inherit;
+  border-inline-end: 1px solid;
+  border-block-end: 1px solid;
+  border-color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .maskot-teks { animation: maskot-teks 0.35s ease-out; }
+}
+
+/* Tulisan beranimasi di sekeliling maskot */
+@media (prefers-reduced-motion: no-preference) {
+  .kata-apung {
+    animation: kata-apung 3.6s ease-in-out infinite;
+    transition: scale 0.2s ease;
+  }
+  .kata-kerlip { animation: kata-kerlip 2.8s ease-in-out infinite; }
+  .kata-letus { animation: kata-letus 1.6s ease-out both; }
+  .kata-ngorok { animation: kata-ngorok 2.2s ease-in-out infinite both; }
+}
+
+@keyframes kata-apung {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@keyframes kata-kerlip {
+  0%, 100% { opacity: 0.15; scale: 0.6; }
+  50% { opacity: 1; scale: 1.25; }
+}
+
+@keyframes kata-letus {
+  0% { opacity: 0; scale: 0.3; translate: -50% -20%; }
+  18% { opacity: 1; scale: 1.2; translate: -50% -50%; }
+  32% { scale: 1; }
+  75% { opacity: 1; }
+  100% { opacity: 0; scale: 1; translate: -50% -150%; }
+}
+
+@keyframes kata-ngorok {
+  0% { opacity: 0; translate: 0 8px; }
+  45% { opacity: 1; }
+  100% { opacity: 0; translate: 6px -18px; }
+}
+
+@keyframes maskot-teks {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* ---------- Cetak resi: hanya lembar resi yang ikut tercetak. ---------- */
+@media print {
+  html:has(.halaman-cetak),
+  html:has(.halaman-cetak) body {
+    background: white;
+    color-scheme: light;
+  }
+
+  .halaman-cetak {
+    min-height: 0;
+    padding: 0;
+  }
+
+  html:has(.halaman-cetak) nextjs-portal {
+    display: none;
+  }
+
+  .lembar-cetak {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
 }
