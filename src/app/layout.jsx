@@ -19,8 +19,13 @@ export const metadata = {
   title: 'Kilora Laundry — Sistem Manajemen Laundry Kiloan & Satuan',
   description: 'Aplikasi operasional kasir dan admin untuk laundry kiloan serta layanan satuan.',
   icons: {
-    icon: '/kilora-icon.png',
-    apple: '/kilora-icon.png',
+    icon: [
+      { url: '/kilora-icon.png', type: 'image/png', sizes: '640x640' },
+    ],
+    shortcut: '/kilora-icon.png',
+    apple: [
+      { url: '/kilora-icon.png', type: 'image/png', sizes: '640x640' },
+    ],
   },
 };
 
