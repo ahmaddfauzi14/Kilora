@@ -1,6 +1,6 @@
 import { pool, query } from '@/lib/db';
 import { httpError } from '@/lib/http';
-import { validatePesananInput } from '@/lib/validators';
+import { validatePelangganInput, validatePesananInput } from '@/lib/validators';
 
 export async function daftarPesanan({ status, statusPembayaran, dari, sampai, q, limit = 50, offset = 0 } = {}) {
   const conditions = [];
@@ -251,24 +251,38 @@ export async function sisipPesanan(
 }
 
 export async function buatPesanan(body, dicatat_oleh = null) {
-  const { id_pelanggan, estimasi_selesai, catatan, items, pembayaran_awal } =
+  const { id_pelanggan, pelanggan, estimasi_selesai, catatan, items, pembayaran_awal } =
     validatePesananInput(body);
 
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
 
-    const pelCek = await client.query(
-      `SELECT id_pelanggan FROM pelanggan WHERE id_pelanggan = $1`,
-      [id_pelanggan]
-    );
-    if (pelCek.rowCount === 0) {
-      throw httpError(422, 'Pelanggan tidak ditemukan');
+    let targetPelangganId = id_pelanggan;
+    if (targetPelangganId) {
+      const pelCek = await client.query(
+        `SELECT id_pelanggan FROM pelanggan WHERE id_pelanggan = $1`,
+        [targetPelangganId]
+      );
+      if (pelCek.rowCount === 0) {
+        throw httpError(422, 'Pelanggan tidak ditemukan');
+      }
+    } else {
+      const { rows: [pel] } = await client.query(
+        `INSERT INTO pelanggan (nama, no_telepon, alamat)
+         VALUES ($1, $2, $3)
+         ON CONFLICT (no_telepon) DO UPDATE
+           SET nama = EXCLUDED.nama,
+               alamat = COALESCE(EXCLUDED.alamat, pelanggan.alamat)
+         RETURNING id_pelanggan`,
+        [pelanggan.nama, pelanggan.no_telepon, pelanggan.alamat]
+      );
+      targetPelangganId = pel.id_pelanggan;
     }
 
     const p = await sisipPesanan(
       client,
-      { id_pelanggan, estimasi_selesai, catatan, items, pembayaran_awal },
+      { id_pelanggan: targetPelangganId, estimasi_selesai, catatan, items, pembayaran_awal },
       dicatat_oleh
     );
 
@@ -302,6 +316,75 @@ export async function buatPesanan(body, dicatat_oleh = null) {
   } finally {
     client.release();
   }
+}
+
+export async function ubahPelangganPesanan(id_pesanan, body) {
+  const { nama, no_telepon, alamat } = validatePelangganInput(body);
+
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+
+    const { rows: [order] } = await client.query(
+      `SELECT id_pesanan, id_pelanggan FROM pesanan WHERE id_pesanan = $1 FOR UPDATE`,
+      [id_pesanan]
+    );
+    if (!order) {
+      throw httpError(404, 'Pesanan tidak ditemukan');
+    }
+
+    const { rows: [existing] } = await client.query(
+      `SELECT id_pelanggan FROM pelanggan WHERE no_telepon = $1`,
+      [no_telepon]
+    );
+
+    if (existing && existing.id_pelanggan === order.id_pelanggan) {
+      await client.query(
+        `UPDATE pelanggan SET nama = $2, alamat = $3 WHERE id_pelanggan = $1`,
+        [order.id_pelanggan, nama, alamat]
+      );
+    } else if (existing) {
+      await client.query(
+        `UPDATE pelanggan SET nama = $2, alamat = COALESCE($3, alamat) WHERE id_pelanggan = $1`,
+        [existing.id_pelanggan, nama, alamat]
+      );
+      await client.query(
+        `UPDATE pesanan SET id_pelanggan = $2 WHERE id_pesanan = $1`,
+        [id_pesanan, existing.id_pelanggan]
+      );
+    } else {
+      const { rows: [usage] } = await client.query(
+        `SELECT COUNT(*)::int AS jumlah FROM pesanan WHERE id_pelanggan = $1`,
+        [order.id_pelanggan]
+      );
+      if ((usage?.jumlah ?? 0) <= 1) {
+        await client.query(
+          `UPDATE pelanggan SET nama = $2, no_telepon = $3, alamat = $4 WHERE id_pelanggan = $1`,
+          [order.id_pelanggan, nama, no_telepon, alamat]
+        );
+      } else {
+        const { rows: [baru] } = await client.query(
+          `INSERT INTO pelanggan (nama, no_telepon, alamat)
+           VALUES ($1, $2, $3)
+           RETURNING id_pelanggan`,
+          [nama, no_telepon, alamat]
+        );
+        await client.query(
+          `UPDATE pesanan SET id_pelanggan = $2 WHERE id_pesanan = $1`,
+          [id_pesanan, baru.id_pelanggan]
+        );
+      }
+    }
+
+    await client.query('COMMIT');
+  } catch (e) {
+    await client.query('ROLLBACK');
+    throw e;
+  } finally {
+    client.release();
+  }
+
+  return detailPesanan(id_pesanan);
 }
 
 export async function naikkanStatusPesanan(id_pesanan, { catatan, status_tujuan } = {}, dicatat_oleh = null) {

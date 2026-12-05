@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { use, useEffect, useRef, useState } from 'react';
+import { use, useEffect, useId, useRef, useState } from 'react';
 import { apiClient } from '@/lib/api-client';
 import { formatKuantitas, formatRupiah, formatTanggalWaktu } from '@/lib/format';
 import { useFormAria } from '@/lib/useFormAria';
@@ -11,6 +11,195 @@ import { StatusBadge } from '@/components/StatusBadge';
 import { Tabel } from '@/components/Tabel';
 import { Timeline } from '@/components/Timeline';
 import { useToast } from '@/components/Toast';
+
+function EditPelangganForm({ idPesanan, order, onClose, onSaved }) {
+  const formRef = useRef(null);
+  const titleId = useId();
+  const toast = useToast();
+  const { validateBeforeSubmit } = useFormAria(formRef);
+
+  const [nama, setNama] = useState(order?.nama_pelanggan ?? '');
+  const [noTelepon, setNoTelepon] = useState(order?.no_telepon ?? '');
+  const [alamat, setAlamat] = useState(order?.alamat_pelanggan ?? '');
+  const [submitting, setSubmitting] = useState(false);
+  const [apiError, setApiError] = useState('');
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setApiError('');
+    if (!validateBeforeSubmit()) return;
+
+    setSubmitting(true);
+    try {
+      const updated = await apiClient.patch(`/api/pesanan/${idPesanan}`, {
+        nama: nama.trim(),
+        no_telepon: noTelepon.trim(),
+        alamat: alamat.trim() || null,
+      });
+      toast.success('Data pelanggan pada pesanan diperbarui');
+      onSaved(updated);
+    } catch (err) {
+      setApiError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <>
+      <h2 id={titleId} className="text-lg font-bold text-slate-900 dark:text-white">
+        Ubah Data Pelanggan
+      </h2>
+      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+        Perbaiki kekeliruan nama, nomor telepon, atau alamat untuk pesanan {order?.kode_pesanan}.
+      </p>
+
+      {apiError ? (
+        <div
+          role="alert"
+          className="mt-4 rounded-lg border border-red-400/50 bg-red-100/80 px-3.5 py-2.5 text-sm font-medium text-red-800 dark:border-red-400/40 dark:bg-red-950/60 dark:text-red-200"
+        >
+          {apiError}
+        </div>
+      ) : null}
+
+      <form ref={formRef} onSubmit={handleSubmit} noValidate aria-labelledby={titleId} className="mt-4 space-y-4">
+        <div className="flex flex-col">
+          <label htmlFor="edit-order-nama" className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            Nama Pelanggan <span aria-hidden="true" className="text-red-500 dark:text-red-400">*</span>
+          </label>
+          <input
+            id="edit-order-nama"
+            name="nama"
+            type="text"
+            required
+            maxLength={100}
+            autoComplete="name"
+            autoFocus
+            value={nama}
+            onChange={(e) => setNama(e.target.value)}
+            data-error="edit-order-nama-err"
+            className="field-input glass-input mt-1.5 rounded-lg border border-slate-900/15 px-3 py-2 text-slate-900 dark:border-white/20 dark:text-slate-100"
+          />
+          <span id="edit-order-nama-err" className="field-error">
+            Nama pelanggan wajib diisi.
+          </span>
+        </div>
+
+        <div className="flex flex-col">
+          <label htmlFor="edit-order-telepon" className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            Nomor Telepon <span aria-hidden="true" className="text-red-500 dark:text-red-400">*</span>
+          </label>
+          <span id="edit-order-telepon-hint" className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            Format: 8–20 karakter angka atau awalan + (contoh: 081234567890)
+          </span>
+          <input
+            id="edit-order-telepon"
+            name="no_telepon"
+            type="tel"
+            inputMode="tel"
+            required
+            pattern="^[0-9+]{8,20}$"
+            autoComplete="tel"
+            autoCorrect="off"
+            spellCheck={false}
+            aria-describedby="edit-order-telepon-hint"
+            data-error="edit-order-telepon-err"
+            value={noTelepon}
+            onChange={(e) => setNoTelepon(e.target.value)}
+            className="field-input glass-input mt-1.5 rounded-lg border border-slate-900/15 px-3 py-2 text-slate-900 tabular-nums dark:border-white/20 dark:text-slate-100"
+          />
+          <span id="edit-order-telepon-err" className="field-error">
+            Masukkan nomor telepon 8–20 digit angka atau tanda +.
+          </span>
+        </div>
+
+        <div className="flex flex-col">
+          <label htmlFor="edit-order-alamat" className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+            Alamat (Opsional)
+          </label>
+          <textarea
+            id="edit-order-alamat"
+            name="alamat"
+            rows={3}
+            autoComplete="street-address"
+            value={alamat}
+            onChange={(e) => setAlamat(e.target.value)}
+            className="field-input glass-input mt-1.5 rounded-lg border border-slate-900/15 px-3 py-2 text-slate-900 dark:border-white/20 dark:text-slate-100"
+          />
+        </div>
+
+        <div className="flex flex-wrap justify-end gap-2.5 pt-2">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={submitting}
+            className="tombol tombol-kaca min-h-11 px-4 py-2 text-sm font-semibold"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            disabled={submitting}
+            className="tombol tombol-utama min-h-11 px-5 py-2 text-sm font-semibold"
+          >
+            {submitting ? 'Menyimpan...' : 'Simpan Perubahan'}
+          </button>
+        </div>
+      </form>
+    </>
+  );
+}
+
+function DialogEditPelanggan({ open, idPesanan, order, onClose, onSaved }) {
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open) {
+      if (!dialog.open) {
+        dialog.returnValue = '';
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close('programmatic');
+    }
+  }, [open]);
+
+  function handleDialogClose() {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const val = dialog.returnValue;
+    dialog.returnValue = '';
+    if (val !== 'programmatic') {
+      onClose?.();
+    }
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      closedby="any"
+      aria-label="Ubah Data Pelanggan"
+      onClose={handleDialogClose}
+      className="glass-panel m-auto w-[min(32rem,calc(100dvw-2rem))] rounded-2xl p-6 text-slate-900 shadow-2xl dark:text-slate-100"
+    >
+      {open && order ? (
+        <EditPelangganForm
+          key={`${order.id_pesanan}-${order.nama_pelanggan}-${order.no_telepon}-${open}`}
+          idPesanan={idPesanan}
+          order={order}
+          onClose={onClose}
+          onSaved={(updated) => {
+            dialogRef.current?.close('saved');
+            onSaved?.(updated);
+          }}
+        />
+      ) : null}
+    </dialog>
+  );
+}
 
 export default function DetailPesananPage({ params }) {
   const { id } = use(params);
@@ -24,6 +213,7 @@ export default function DetailPesananPage({ params }) {
   const [loading, setLoading] = useState(true);
   const [refreshTick, setRefreshTick] = useState(0);
   const [errorBanner, setErrorBanner] = useState('');
+  const [editPelangganOpen, setEditPelangganOpen] = useState(false);
 
   const [statusCatatan, setStatusCatatan] = useState('');
   const [statusSubmitting, setStatusSubmitting] = useState(false);
@@ -159,7 +349,7 @@ export default function DetailPesananPage({ params }) {
             href="/pesanan"
             className="tombol tombol-kaca inline-flex min-h-11 items-center px-4 py-2 text-sm font-semibold"
           >
-            ← Kembali ke Pesanan
+            ← Kembali ke Log Pesanan
           </Link>
           {order ? (
             <Link
@@ -195,10 +385,19 @@ export default function DetailPesananPage({ params }) {
                   <p className="font-mono text-xl font-extrabold text-slate-900 dark:text-white">
                     {order.kode_pesanan}
                   </p>
-                  <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">
-                    Pelanggan: <span className="font-bold text-slate-900 dark:text-white">{order.nama_pelanggan}</span> (
-                    <span className="font-mono text-cyan-700 dark:text-cyan-200">{order.no_telepon}</span>)
-                  </p>
+                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <p className="text-sm text-slate-700 dark:text-slate-200">
+                      Pelanggan: <span className="font-bold text-slate-900 dark:text-white">{order.nama_pelanggan}</span> (
+                      <span className="font-mono text-cyan-700 dark:text-cyan-200">{order.no_telepon}</span>)
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setEditPelangganOpen(true)}
+                      className="tombol tombol-kaca min-h-10 px-3 py-1.5 text-xs font-semibold"
+                    >
+                      Ubah Data
+                    </button>
+                  </div>
                   {order.alamat_pelanggan ? (
                     <p className="text-xs text-slate-500 dark:text-slate-400">{order.alamat_pelanggan}</p>
                   ) : null}
@@ -451,6 +650,17 @@ export default function DetailPesananPage({ params }) {
           </aside>
         </div>
       )}
+
+      <DialogEditPelanggan
+        open={editPelangganOpen}
+        idPesanan={id}
+        order={order}
+        onClose={() => setEditPelangganOpen(false)}
+        onSaved={(updated) => {
+          setOrder(updated);
+          setEditPelangganOpen(false);
+        }}
+      />
     </AppShell>
   );
 }

@@ -38,16 +38,16 @@ export function LacakPesanan() {
         Masukkan kode pesanan dari petugas dan 4 digit terakhir nomor telepon Anda.
       </p>
 
-      <form onSubmit={handleSubmit} className="glass-panel mt-4 grid gap-3 rounded-3xl p-5 sm:grid-cols-2">
-        <label className="min-w-0 text-sm font-semibold text-slate-800 dark:text-slate-200 sm:col-span-2">
+      <form onSubmit={handleSubmit} className="glass-panel mt-4 grid gap-3.5 rounded-3xl p-5 sm:grid-cols-12 sm:p-6">
+        <label className="min-w-0 text-sm font-semibold text-slate-800 dark:text-slate-200 sm:col-span-6">
           Kode pesanan
           <input required maxLength={30} placeholder="ORD-..." autoCapitalize="characters" spellCheck={false} value={kode} onChange={(e) => setKode(e.target.value)} className={KELAS_INPUT} />
         </label>
-        <label className="min-w-0 text-sm font-semibold text-slate-800 dark:text-slate-200">
+        <label className="min-w-0 text-sm font-semibold text-slate-800 dark:text-slate-200 sm:col-span-4">
           4 digit telepon
           <input required inputMode="numeric" pattern="[0-9]{4}" maxLength={4} placeholder="0001" value={akhir} onChange={(e) => setAkhir(e.target.value)} className={KELAS_INPUT} />
         </label>
-        <div className="flex items-end">
+        <div className="flex items-end sm:col-span-2">
           <LiquidButton type="submit" variant="primary" size="lg" disabled={mencari} className="min-h-11 w-full font-bold">
             {mencari ? 'Mencari...' : 'Lacak'}
           </LiquidButton>

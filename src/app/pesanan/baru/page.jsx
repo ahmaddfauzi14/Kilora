@@ -7,7 +7,6 @@ import { formatRupiah, formatTanggalWaktu } from '@/lib/format';
 import { useFormAria } from '@/lib/useFormAria';
 import { AppShell } from '@/components/AppShell';
 import { useAuth } from '@/components/AuthProvider';
-import { FormPelanggan } from '@/components/FormPelanggan';
 import { StatusBadge } from '@/components/StatusBadge';
 import { useToast } from '@/components/Toast';
 
@@ -21,9 +20,9 @@ export default function BuatPesananPage() {
   const [layananList, setLayananList] = useState([]);
   const [loadingInit, setLoadingInit] = useState(true);
 
-  const [cariTelp, setCariTelp] = useState('');
-  const [selectedPelangganId, setSelectedPelangganId] = useState('');
-  const [newCustomerOpen, setNewCustomerOpen] = useState(false);
+  const [namaPelanggan, setNamaPelanggan] = useState('');
+  const [noTelepon, setNoTelepon] = useState('');
+  const [alamatPelanggan, setAlamatPelanggan] = useState('');
 
   const [items, setItems] = useState([{ id_layanan: '', berat_kg: '1' }]);
   const [estimasiSelesai, setEstimasiSelesai] = useState('');
@@ -71,13 +70,33 @@ export default function BuatPesananPage() {
     return m;
   }, [layananList]);
 
-  const filteredPelanggan = useMemo(() => {
-    const q = cariTelp.trim().toLowerCase();
-    if (!q) return pelangganList;
-    return pelangganList.filter(
-      (p) => p.nama.toLowerCase().includes(q) || p.no_telepon.toLowerCase().includes(q)
-    );
-  }, [cariTelp, pelangganList]);
+  const matchedCustomer = useMemo(() => {
+    const telp = noTelepon.trim();
+    if (!telp) return null;
+    return pelangganList.find((p) => p.no_telepon === telp) || null;
+  }, [noTelepon, pelangganList]);
+
+  function handleTeleponChange(val) {
+    setNoTelepon(val);
+    const cocok = pelangganList.find((p) => p.no_telepon === val.trim());
+    if (cocok) {
+      setNamaPelanggan(cocok.nama);
+      setAlamatPelanggan(cocok.alamat || '');
+    }
+  }
+
+  function handleNamaChange(val) {
+    setNamaPelanggan(val);
+    if (!noTelepon.trim()) {
+      const target = val.trim().toLowerCase();
+      if (!target) return;
+      const cocok = pelangganList.filter((p) => p.nama.toLowerCase() === target);
+      if (cocok.length === 1) {
+        setNoTelepon(cocok[0].no_telepon);
+        setAlamatPelanggan(cocok[0].alamat || '');
+      }
+    }
+  }
 
   const layananKiloan = useMemo(
     () => layananList.filter((l) => l.jenis_layanan === 'kiloan'),
@@ -159,8 +178,13 @@ export default function BuatPesananPage() {
 
     setSubmitting(true);
     try {
+      const dataPelanggan = {
+        nama: namaPelanggan.trim(),
+        no_telepon: noTelepon.trim(),
+        alamat: alamatPelanggan.trim() || null,
+      };
       const payload = {
-        id_pelanggan: Number(selectedPelangganId),
+        pelanggan: dataPelanggan,
         estimasi_selesai: estimasiSelesai ? `${estimasiSelesai}:00` : null,
         catatan: catatan.trim() || null,
         items: items.map((it) => ({
@@ -177,6 +201,20 @@ export default function BuatPesananPage() {
       }
 
       const hasil = await apiClient.post('/api/pesanan', payload);
+      setPelangganList((prev) => {
+        const exists = prev.some((p) => p.no_telepon === dataPelanggan.no_telepon);
+        if (exists) {
+          return prev.map((p) =>
+            p.no_telepon === dataPelanggan.no_telepon
+              ? { ...p, nama: dataPelanggan.nama, alamat: dataPelanggan.alamat ?? p.alamat }
+              : p
+          );
+        }
+        return [
+          { id_pelanggan: `local-${dataPelanggan.no_telepon}`, ...dataPelanggan },
+          ...prev,
+        ];
+      });
       setCreatedOrder(hasil);
       toast.success(`Pesanan ${hasil.kode_pesanan} berhasil dibuat`);
     } catch (err) {
@@ -189,6 +227,9 @@ export default function BuatPesananPage() {
   function resetFormForNewOrder() {
     setCreatedOrder(null);
     setApiError('');
+    setNamaPelanggan('');
+    setNoTelepon('');
+    setAlamatPelanggan('');
     setCatatan('');
     setEstimasiSelesai('');
     setBayarAwal('');
@@ -276,7 +317,7 @@ export default function BuatPesananPage() {
   return (
     <AppShell
       title="Buat Pesanan Baru"
-      subtitle="Pilih pelanggan, isi layanan, lalu simpan"
+      subtitle="Isi data pelanggan dan layanan, lalu simpan sebagai log pesanan"
     >
       {apiError ? (
         <div
@@ -289,66 +330,118 @@ export default function BuatPesananPage() {
 
       {loadingInit ? (
         <div className="glass-panel rounded-xl p-6 text-sm text-slate-600 dark:text-slate-300">
-          Memuat daftar pelanggan dan layanan aktif...
+          Memuat layanan aktif...
         </div>
       ) : (
         <form ref={formRef} onSubmit={handleSubmit} noValidate className="grid gap-6 @4xl:grid-cols-3">
           <div className="space-y-6 @4xl:col-span-2">
-            {/* Bagian 1: Pelanggan */}
+            {/* Bagian 1: Data Pelanggan */}
             <section className="glass-panel rounded-2xl p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">1. Pilih Pelanggan</h2>
-                <button
-                  type="button"
-                  onClick={() => setNewCustomerOpen(true)}
-                  className="tombol tombol-aksen min-h-10 px-3 py-1.5 text-xs font-semibold"
-                >
-                  + Daftar Pelanggan Baru
-                </button>
+              <div>
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">1. Data Pelanggan</h2>
+                <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+                  Ketik langsung nama dan nomor telepon. Setiap pesanan dicatat sebagai satu log transaksi tersendiri.
+                </p>
               </div>
 
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="cari-pelanggan-order" className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
-                    Cari Telepon / Nama
+                  <label htmlFor="order-telepon" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    Nomor Telepon <span aria-hidden="true" className="text-red-500 dark:text-red-400">*</span>
                   </label>
+                  <span id="order-telepon-hint" className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">
+                    8–20 angka atau awalan + (dipakai juga untuk pelacakan resi).
+                  </span>
                   <input
-                    id="cari-pelanggan-order"
-                    type="search"
+                    id="order-telepon"
+                    name="no_telepon"
+                    type="tel"
+                    inputMode="tel"
+                    required
+                    pattern="^[0-9+]{8,20}$"
+                    autoComplete="tel"
                     autoCorrect="off"
                     spellCheck={false}
-                    placeholder="Ketik 0812... atau Andi"
-                    value={cariTelp}
-                    onChange={(e) => setCariTelp(e.target.value)}
-                    className="field-input glass-input mt-1 w-full rounded-lg border border-slate-900/15 px-3 py-2 text-slate-900 dark:border-white/20 dark:text-slate-100"
+                    list="riwayat-telepon-pelanggan"
+                    placeholder="Contoh: 081234567890"
+                    value={noTelepon}
+                    onChange={(e) => handleTeleponChange(e.target.value)}
+                    aria-describedby="order-telepon-hint"
+                    data-error="order-telepon-err"
+                    className="field-input glass-input mt-1.5 w-full rounded-lg border border-slate-900/15 px-3 py-2 text-slate-900 tabular-nums dark:border-white/20 dark:text-slate-100"
                   />
+                  <span id="order-telepon-err" className="field-error">
+                    Masukkan nomor telepon 8–20 digit angka atau tanda +.
+                  </span>
+                  <datalist id="riwayat-telepon-pelanggan">
+                    {pelangganList.map((p) => (
+                      <option key={p.id_pelanggan} value={p.no_telepon}>
+                        {p.nama}
+                      </option>
+                    ))}
+                  </datalist>
                 </div>
 
                 <div>
-                  <label htmlFor="pilih-pelanggan" className="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
-                    Pelanggan Terpilih <span aria-hidden="true" className="text-red-500 dark:text-red-400">*</span>
+                  <label htmlFor="order-nama" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    Nama Pelanggan <span aria-hidden="true" className="text-red-500 dark:text-red-400">*</span>
                   </label>
-                  <select
-                    id="pilih-pelanggan"
-                    name="id_pelanggan"
+                  <span id="order-nama-hint" className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">
+                    Otomatis terisi bila nomor pernah bertransaksi; bisa diubah langsung.
+                  </span>
+                  <input
+                    id="order-nama"
+                    name="nama"
+                    type="text"
                     required
-                    value={selectedPelangganId}
-                    onChange={(e) => setSelectedPelangganId(e.target.value)}
-                    data-error="pilih-pelanggan-err"
-                    className="field-input glass-input mt-1 w-full rounded-lg border border-slate-900/15 px-3 py-2 text-slate-900 dark:border-white/20 dark:text-slate-100"
-                  >
-                    <option value="">-- Pilih pelanggan ({filteredPelanggan.length}) --</option>
-                    {filteredPelanggan.map((p) => (
-                      <option key={p.id_pelanggan} value={p.id_pelanggan}>
-                        {p.nama} ({p.no_telepon})
+                    maxLength={100}
+                    autoComplete="name"
+                    list="riwayat-nama-pelanggan"
+                    placeholder="Contoh: Budi Santoso"
+                    value={namaPelanggan}
+                    onChange={(e) => handleNamaChange(e.target.value)}
+                    aria-describedby="order-nama-hint"
+                    data-error="order-nama-err"
+                    className="field-input glass-input mt-1.5 w-full rounded-lg border border-slate-900/15 px-3 py-2 text-slate-900 dark:border-white/20 dark:text-slate-100"
+                  />
+                  <span id="order-nama-err" className="field-error">
+                    Nama pelanggan wajib diisi.
+                  </span>
+                  <datalist id="riwayat-nama-pelanggan">
+                    {pelangganList.map((p) => (
+                      <option key={p.id_pelanggan} value={p.nama}>
+                        {p.no_telepon}
                       </option>
                     ))}
-                  </select>
-                  <span id="pilih-pelanggan-err" className="field-error">
-                    Pelanggan wajib dipilih.
-                  </span>
+                  </datalist>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label htmlFor="order-alamat" className="block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                    Alamat (Opsional)
+                  </label>
+                  <input
+                    id="order-alamat"
+                    name="alamat"
+                    type="text"
+                    autoComplete="street-address"
+                    placeholder="Contoh: Jl. Toddopuli X No. 21"
+                    value={alamatPelanggan}
+                    onChange={(e) => setAlamatPelanggan(e.target.value)}
+                    className="field-input glass-input mt-1.5 w-full rounded-lg border border-slate-900/15 px-3 py-2 text-slate-900 dark:border-white/20 dark:text-slate-100"
+                  />
                 </div>
               </div>
+
+              {matchedCustomer ? (
+                <p
+                  role="status"
+                  className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-medium text-cyan-800 dark:border-cyan-400/30 dark:text-cyan-200"
+                >
+                  Nomor ini pernah bertransaksi atas nama <strong>{matchedCustomer.nama}</strong>.
+                  Order baru akan dicatat sebagai log transaksi terpisah — ubah nama/alamat di atas bila perlu koreksi.
+                </p>
+              ) : null}
             </section>
 
             {/* Bagian 2: Item Layanan Kiloan & Satuan */}
@@ -590,16 +683,6 @@ export default function BuatPesananPage() {
           </aside>
         </form>
       )}
-
-      <FormPelanggan
-        open={newCustomerOpen}
-        onClose={() => setNewCustomerOpen(false)}
-        onSaved={(pelBaru) => {
-          setNewCustomerOpen(false);
-          setPelangganList((prev) => [pelBaru, ...prev]);
-          setSelectedPelangganId(String(pelBaru.id_pelanggan));
-        }}
-      />
     </AppShell>
   );
 }

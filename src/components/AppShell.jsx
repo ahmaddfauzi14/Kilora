@@ -11,10 +11,9 @@ import { LiquidButton } from '@/components/ui/liquid-glass-button';
 
 const NAV_OPERASIONAL = [
   { href: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
-  { href: '/pesanan', label: 'Pesanan', icon: 'orders' },
+  { href: '/pesanan', label: 'Log Pesanan', icon: 'orders' },
   { href: '/pesanan/baru', label: 'Buat Pesanan', icon: 'plus' },
   { href: '/permintaan', label: 'Permintaan', icon: 'orders' },
-  { href: '/pelanggan', label: 'Pelanggan', icon: 'users' },
   { href: '/pembayaran', label: 'Pembayaran', icon: 'cash' },
 ];
 

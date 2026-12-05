@@ -88,10 +88,22 @@ export function validatePesananInput(body) {
   if (!body || typeof body !== 'object') {
     throw httpError(400, 'Data pesanan wajib dikirim');
   }
-  const id_pelanggan = Number(body.id_pelanggan);
-  if (!Number.isInteger(id_pelanggan) || id_pelanggan <= 0) {
-    throw httpError(400, 'Pelanggan wajib dipilih');
+
+  let id_pelanggan = null;
+  let pelanggan = null;
+
+  if (body.id_pelanggan !== undefined && body.id_pelanggan !== null && body.id_pelanggan !== '') {
+    const parsedId = Number(body.id_pelanggan);
+    if (!Number.isInteger(parsedId) || parsedId <= 0) {
+      throw httpError(400, 'Pelanggan wajib dipilih');
+    }
+    id_pelanggan = parsedId;
+  } else {
+    const sumberPelanggan =
+      body.pelanggan && typeof body.pelanggan === 'object' ? body.pelanggan : body;
+    pelanggan = validatePelangganInput(sumberPelanggan);
   }
+
   if (!Array.isArray(body.items) || body.items.length === 0) {
     throw httpError(400, 'Minimal 1 item layanan harus dipilih');
   }
@@ -138,7 +150,7 @@ export function validatePesananInput(body) {
     throw httpError(422, 'Jumlah pembayaran awal harus lebih dari 0');
   }
 
-  return { id_pelanggan, estimasi_selesai, catatan, items, pembayaran_awal };
+  return { id_pelanggan, pelanggan, estimasi_selesai, catatan, items, pembayaran_awal };
 }
 
 export function validatePembayaranInput(body) {

@@ -156,15 +156,15 @@ export function LandingExperience() {
           onPakai={keForm}
         />
 
-        {/* Pesan & Lacak berdampingan di desktop agar ruang horizontal & vertikal lebih efisien */}
         <section className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-10">
-          <div className="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-7">
-              <FormPermintaan daftar={daftarLayanan} pilihan={pilihan} onUbah={setPilihan} />
-            </div>
-            <div className="min-w-0 lg:col-span-5">
-              <LacakPesanan />
-            </div>
+          <div className="mx-auto max-w-6xl">
+            <FormPermintaan daftar={daftarLayanan} pilihan={pilihan} onUbah={setPilihan} />
+          </div>
+        </section>
+
+        <section className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-10">
+          <div className="mx-auto max-w-6xl">
+            <LacakPesanan />
           </div>
         </section>
 

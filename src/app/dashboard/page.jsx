@@ -117,17 +117,14 @@ export default function DashboardPage() {
         </div>
       ) : null}
 
-      <section aria-label="Statistik utama" className="grid grid-cols-2 gap-3 @xl:grid-cols-3 @4xl:grid-cols-5">
-        <KartuRingkasan
-          title="Pelanggan"
-          value={loading ? '...' : data?.jumlah_pelanggan ?? 0}
-          description="Total pelanggan terdaftar"
-          accent="blue"
-        />
+      <section
+        aria-label="Statistik utama"
+        className={`grid grid-cols-2 gap-3 ${isAdmin ? '@xl:grid-cols-3 @4xl:grid-cols-5' : '@4xl:grid-cols-4'}`}
+      >
         <KartuRingkasan
           title="Total Pesanan"
           value={loading ? '...' : data?.jumlah_pesanan ?? 0}
-          description="Seluruh pesanan masuk"
+          description="Seluruh log pesanan masuk"
           accent="blue"
         />
         <KartuRingkasan
@@ -142,6 +139,12 @@ export default function DashboardPage() {
           description="Status Selesai"
           accent="emerald"
         />
+        <KartuRingkasan
+          title="Sudah Diambil"
+          value={loading ? '...' : data?.jumlah_diambil ?? 0}
+          description="Pesanan selesai & lunas"
+          accent="blue"
+        />
         {isAdmin ? (
           <KartuRingkasan
             className="col-span-2 @4xl:col-span-1"
@@ -150,15 +153,7 @@ export default function DashboardPage() {
             description={`Piutang: ${loading ? '...' : formatRupiah(data?.total_piutang ?? 0)}`}
             accent="teal"
           />
-        ) : (
-          <KartuRingkasan
-            className="col-span-2 @4xl:col-span-1"
-            title="Sudah Diambil"
-            value={loading ? '...' : data?.jumlah_diambil ?? 0}
-            description="Pesanan selesai & lunas"
-            accent="teal"
-          />
-        )}
+        ) : null}
       </section>
 
       <section className="glass-panel mt-4 rounded-2xl p-5">
@@ -196,7 +191,7 @@ export default function DashboardPage() {
             href="/pesanan"
             className="text-sm font-semibold text-cyan-700 hover:underline dark:text-cyan-300"
           >
-            Lihat semua pesanan →
+            Lihat semua log pesanan →
           </Link>
         </div>
 

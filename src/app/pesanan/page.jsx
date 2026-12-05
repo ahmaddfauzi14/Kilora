@@ -180,8 +180,8 @@ export default function PesananPage() {
 
   return (
     <AppShell
-      title="Daftar Pesanan"
-      subtitle="Cari pesanan, lihat status, dan proses"
+      title="Log Pesanan"
+      subtitle="Setiap orderan tercatat sebagai satu log transaksi beserta rinciannya"
       actions={
         <Link
           href="/pesanan/baru"
