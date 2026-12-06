@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/kilora-icon.png" alt="Logo Kilora Laundry" width="84" />
+  <img src="public/Kilora%20%E2%80%94%20Logo%20laundry.svg" alt="Logo Kilora Laundry" width="100%" />
 
   <h1>Kilora Laundry</h1>
 
