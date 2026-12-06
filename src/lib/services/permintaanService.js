@@ -1,4 +1,4 @@
-import { pool, query } from '@/lib/db';
+import { query, withTransaction } from '@/lib/db';
 import { httpError } from '@/lib/http';
 import { sisipPesanan } from '@/lib/services/pesananService';
 
@@ -74,28 +74,13 @@ async function kunciPermintaanBaru(client, id) {
   return pm;
 }
 
-async function dalamTransaksi(fn) {
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-    const hasil = await fn(client);
-    await client.query('COMMIT');
-    return hasil;
-  } catch (e) {
-    await client.query('ROLLBACK');
-    throw e;
-  } finally {
-    client.release();
-  }
-}
-
 export async function prosesPermintaan(id, body, idPengguna) {
   const jumlah = Number(body?.jumlah);
   if (!(Number.isFinite(jumlah) && jumlah > 0)) {
     throw httpError(422, 'Berat atau jumlah hasil timbang harus lebih dari 0');
   }
 
-  return dalamTransaksi(async (client) => {
+  return withTransaction(async (client) => {
     const pm = await kunciPermintaanBaru(client, id);
 
     // Pelanggan lama (telepon sama) dipakai apa adanya; bila belum ada, didaftarkan
@@ -131,7 +116,7 @@ export async function prosesPermintaan(id, body, idPengguna) {
 }
 
 export async function tolakPermintaan(id, idPengguna) {
-  return dalamTransaksi(async (client) => {
+  return withTransaction(async (client) => {
     await kunciPermintaanBaru(client, id);
     await client.query(
       `UPDATE permintaan_pesanan SET status = 'Ditolak', diproses_oleh = $2 WHERE id_permintaan = $1`,

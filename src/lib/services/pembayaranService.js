@@ -1,4 +1,4 @@
-import { pool, query } from '@/lib/db';
+import { query, withTransaction } from '@/lib/db';
 import { httpError } from '@/lib/http';
 import { validatePembayaranInput } from '@/lib/validators';
 
@@ -49,10 +49,7 @@ export async function daftarPembayaran({ q, limit = 50, offset = 0 } = {}) {
 export async function catatPembayaran(body, dicatat_oleh = null) {
   const { id_pesanan, jumlah_bayar, metode } = validatePembayaranInput(body);
 
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-
+  return withTransaction(async (client) => {
     const cek = await client.query(
       `SELECT id_pesanan FROM pesanan WHERE id_pesanan = $1 FOR UPDATE`,
       [id_pesanan]
@@ -75,15 +72,9 @@ export async function catatPembayaran(body, dicatat_oleh = null) {
       [id_pesanan]
     );
 
-    await client.query('COMMIT');
     return {
       ...bayar,
       ...tagihan,
     };
-  } catch (e) {
-    await client.query('ROLLBACK');
-    throw e;
-  } finally {
-    client.release();
-  }
+  });
 }

@@ -1,4 +1,4 @@
-import { pool, query } from '@/lib/db';
+import { query, withTransaction } from '@/lib/db';
 import { httpError } from '@/lib/http';
 import { validatePelangganInput, validatePesananInput } from '@/lib/validators';
 
@@ -254,10 +254,7 @@ export async function buatPesanan(body, dicatat_oleh = null) {
   const { id_pelanggan, pelanggan, estimasi_selesai, catatan, items, pembayaran_awal } =
     validatePesananInput(body);
 
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-
+  return withTransaction(async (client) => {
     let targetPelangganId = id_pelanggan;
     if (targetPelangganId) {
       const pelCek = await client.query(
@@ -308,23 +305,14 @@ export async function buatPesanan(body, dicatat_oleh = null) {
       [p.id_pesanan]
     );
 
-    await client.query('COMMIT');
     return hasil;
-  } catch (e) {
-    await client.query('ROLLBACK');
-    throw e;
-  } finally {
-    client.release();
-  }
+  });
 }
 
 export async function ubahPelangganPesanan(id_pesanan, body) {
   const { nama, no_telepon, alamat } = validatePelangganInput(body);
 
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-
+  await withTransaction(async (client) => {
     const { rows: [order] } = await client.query(
       `SELECT id_pesanan, id_pelanggan FROM pesanan WHERE id_pesanan = $1 FOR UPDATE`,
       [id_pesanan]
@@ -375,23 +363,13 @@ export async function ubahPelangganPesanan(id_pesanan, body) {
         );
       }
     }
-
-    await client.query('COMMIT');
-  } catch (e) {
-    await client.query('ROLLBACK');
-    throw e;
-  } finally {
-    client.release();
-  }
+  });
 
   return detailPesanan(id_pesanan);
 }
 
 export async function naikkanStatusPesanan(id_pesanan, { catatan, status_tujuan } = {}, dicatat_oleh = null) {
-  const client = await pool.connect();
-  try {
-    await client.query('BEGIN');
-
+  return withTransaction(async (client) => {
     const cek = await client.query(
       `SELECT id_pesanan FROM pesanan WHERE id_pesanan = $1 FOR UPDATE`,
       [id_pesanan]
@@ -441,12 +419,6 @@ export async function naikkanStatusPesanan(id_pesanan, { catatan, status_tujuan 
       [id_pesanan]
     );
 
-    await client.query('COMMIT');
     return updated;
-  } catch (e) {
-    await client.query('ROLLBACK');
-    throw e;
-  } finally {
-    client.release();
-  }
+  });
 }

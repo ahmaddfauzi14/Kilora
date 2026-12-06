@@ -1,8 +1,21 @@
+import { METODE_PEMBAYARAN, ROLE_PENGGUNA, SATUAN_TAMBAHAN } from '@/lib/constants';
 import { httpError } from '@/lib/http';
 
-const METODE_PEMBAYARAN = ['Tunai', 'Transfer', 'QRIS'];
-const SATUAN_TAMBAHAN = ['pcs', 'stel', 'pasang', 'buah'];
-const ROLE_PENGGUNA = ['admin', 'petugas'];
+function trimOrNull(value) {
+  return value === undefined || value === null ? null : String(value).trim() || null;
+}
+
+function validateNominalMetode(rawJumlah, rawMetode, label = 'Jumlah pembayaran') {
+  const jumlah_bayar = Number(rawJumlah);
+  if (!Number.isFinite(jumlah_bayar) || jumlah_bayar <= 0) {
+    throw httpError(422, `${label} harus lebih dari 0`);
+  }
+  const metode = rawMetode ?? 'Tunai';
+  if (!METODE_PEMBAYARAN.includes(metode)) {
+    throw httpError(422, 'Metode pembayaran harus Tunai, Transfer, atau QRIS');
+  }
+  return { jumlah_bayar, metode };
+}
 
 export function validatePelangganInput(body) {
   if (!body || typeof body !== 'object') {
@@ -19,12 +32,8 @@ export function validatePelangganInput(body) {
   if (!/^[0-9+]{8,20}$/.test(no_telepon)) {
     throw httpError(422, 'Format nomor telepon harus 8-20 karakter angka atau tanda +');
   }
-  const alamat =
-    body.alamat === undefined || body.alamat === null
-      ? null
-      : String(body.alamat).trim() || null;
 
-  return { nama, no_telepon, alamat };
+  return { nama, no_telepon, alamat: trimOrNull(body.alamat) };
 }
 
 export function validateLayananInput(body) {
@@ -66,11 +75,6 @@ export function validateLayananInput(body) {
     throw httpError(422, 'Pilih minimal satu tahapan proses (cuci, kering, atau setrika)');
   }
 
-  const deskripsi =
-    body.deskripsi === undefined || body.deskripsi === null
-      ? null
-      : String(body.deskripsi).trim() || null;
-
   return {
     nama_layanan,
     jenis_layanan,
@@ -80,7 +84,7 @@ export function validateLayananInput(body) {
     perlu_cuci,
     perlu_kering,
     perlu_setrika,
-    deskripsi,
+    deskripsi: trimOrNull(body.deskripsi),
   };
 }
 
@@ -125,32 +129,24 @@ export function validatePesananInput(body) {
     throw httpError(400, 'Format estimasi selesai tidak valid');
   }
 
-  const catatan =
-    body.catatan === undefined || body.catatan === null
-      ? null
-      : String(body.catatan).trim() || null;
-
   let pembayaran_awal = null;
-  if (body.pembayaran_awal && Number(body.pembayaran_awal.jumlah_bayar) > 0) {
-    const jumlah_bayar = Number(body.pembayaran_awal.jumlah_bayar);
-    const metode = body.pembayaran_awal.metode ?? 'Tunai';
-    if (!Number.isFinite(jumlah_bayar) || jumlah_bayar <= 0) {
-      throw httpError(422, 'Jumlah pembayaran awal harus lebih dari 0');
-    }
-    if (!METODE_PEMBAYARAN.includes(metode)) {
-      throw httpError(422, 'Metode pembayaran harus Tunai, Transfer, atau QRIS');
-    }
-    pembayaran_awal = { jumlah_bayar, metode };
-  } else if (
-    body.pembayaran_awal &&
-    body.pembayaran_awal.jumlah_bayar !== undefined &&
-    body.pembayaran_awal.jumlah_bayar !== '' &&
-    Number(body.pembayaran_awal.jumlah_bayar) <= 0
-  ) {
-    throw httpError(422, 'Jumlah pembayaran awal harus lebih dari 0');
+  const rawBayar = body.pembayaran_awal?.jumlah_bayar;
+  if (body.pembayaran_awal && rawBayar !== undefined && rawBayar !== null && rawBayar !== '') {
+    pembayaran_awal = validateNominalMetode(
+      rawBayar,
+      body.pembayaran_awal.metode,
+      'Jumlah pembayaran awal'
+    );
   }
 
-  return { id_pelanggan, pelanggan, estimasi_selesai, catatan, items, pembayaran_awal };
+  return {
+    id_pelanggan,
+    pelanggan,
+    estimasi_selesai,
+    catatan: trimOrNull(body.catatan),
+    items,
+    pembayaran_awal,
+  };
 }
 
 export function validatePembayaranInput(body) {
@@ -161,15 +157,10 @@ export function validatePembayaranInput(body) {
   if (!Number.isInteger(id_pesanan) || id_pesanan <= 0) {
     throw httpError(400, 'Pesanan wajib dipilih');
   }
-  const jumlah_bayar = Number(body.jumlah_bayar);
-  if (!Number.isFinite(jumlah_bayar) || jumlah_bayar <= 0) {
-    throw httpError(422, 'Jumlah pembayaran harus lebih dari 0');
-  }
-  const metode = body.metode ?? 'Tunai';
-  if (!METODE_PEMBAYARAN.includes(metode)) {
-    throw httpError(422, 'Metode pembayaran harus Tunai, Transfer, atau QRIS');
-  }
-  return { id_pesanan, jumlah_bayar, metode };
+  return {
+    id_pesanan,
+    ...validateNominalMetode(body.jumlah_bayar, body.metode),
+  };
 }
 
 function isValidYmd(str) {
