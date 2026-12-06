@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { buildFoldedGarment, createFabricBumpTexture } from '@/components/landing/garmentBuilder';
-import { createStudioEnvironment } from '@/components/landing/laundrySceneBuilder';
+import {
+  buildFoldedGarment,
+  createFabricBumpTexture,
+  createStudioEnvironment,
+} from '@/components/beranda/timbangan3d';
 
 const WARNA_CUCIAN = [
   [0x2563eb, 0xbfdbfe],
