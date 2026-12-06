@@ -1,12 +1,13 @@
 'use client';
 
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { formatKuantitas, formatRupiah } from '@/lib/format';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 
 const TimbanganCanvas = dynamic(() => import('@/components/beranda/TimbanganCanvas'), {
   ssr: false,
-  loading: () => <div className="h-64 w-full sm:h-80" />,
+  loading: () => <div className="h-60 w-full sm:h-76" />,
 });
 
 /** Batas slider mengikuti jenis layanan: kiloan 1-20 kg, satuan 1-10 barang. */
@@ -17,22 +18,19 @@ export function batasLayanan(layanan) {
 }
 
 export function EstimasiBiaya({ daftar, memuat, error, pilihan, onUbah, onPakai }) {
+  const [kanvasGagal, setKanvasGagal] = useState(false);
   const layanan = daftar.find((l) => l.id_layanan === pilihan.id_layanan);
   const batas = batasLayanan(layanan);
 
   return (
-    <section id="estimasi" className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-10">
+    <section id="estimasi" className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-9">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-              Perkirakan Biaya Cucian Anda
-            </h2>
-            <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
-              Pilih layanan, lalu geser untuk mengisi timbangan.
-            </p>
-          </div>
-        </div>
+        <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          Perkirakan Biaya Cucian Anda
+        </h2>
+        <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-300 sm:text-base">
+          Pilih layanan, lalu geser untuk mengisi timbangan.
+        </p>
 
         {error ? (
           <p role="alert" className="mt-4 rounded-xl border border-red-400/50 bg-red-100/80 px-4 py-3 text-sm text-red-800 backdrop-blur-sm dark:border-red-400/40 dark:bg-red-950/60 dark:text-red-200">
@@ -43,11 +41,13 @@ export function EstimasiBiaya({ daftar, memuat, error, pilihan, onUbah, onPakai 
 
         {layanan ? (
           <div className="mt-5 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
-            <div className="glass-card flex min-w-0 items-center overflow-hidden rounded-3xl p-2 lg:col-span-6">
-              <TimbanganCanvas jumlah={pilihan.jumlah} maksimal={batas.max} />
-            </div>
+            {!kanvasGagal ? (
+              <div className="glass-card flex min-w-0 items-center overflow-hidden rounded-3xl p-2 lg:col-span-6">
+                <TimbanganCanvas jumlah={pilihan.jumlah} maksimal={batas.max} onGagal={() => setKanvasGagal(true)} />
+              </div>
+            ) : null}
 
-            <div className="glass-panel flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-6">
+            <div className={`glass-panel flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-6 ${kanvasGagal ? 'lg:col-span-12' : 'lg:col-span-6'}`}>
               <fieldset className="min-w-0">
                 <legend className="text-sm font-bold text-slate-900 dark:text-slate-100">Layanan</legend>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ export function EstimasiBiaya({ daftar, memuat, error, pilihan, onUbah, onPakai 
                 </div>
               </fieldset>
 
-              <label htmlFor="geser-jumlah" className="mt-6 flex items-baseline justify-between gap-3">
+              <label htmlFor="geser-jumlah" className="mt-5 flex items-baseline justify-between gap-3">
                 <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   {layanan.jenis_layanan === 'satuan' ? 'Jumlah barang' : 'Berat cucian'}
                 </span>
@@ -94,7 +94,7 @@ export function EstimasiBiaya({ daftar, memuat, error, pilihan, onUbah, onPakai 
                 className="mt-2 h-11 w-full cursor-pointer accent-cyan-600 dark:accent-cyan-400"
               />
 
-              <div className="mt-5 rounded-2xl border border-slate-900/10 bg-white/55 p-4 backdrop-blur-sm dark:border-white/15 dark:bg-white/10" aria-live="polite">
+              <div className="mt-4 rounded-2xl border border-slate-900/10 bg-white/55 p-4 backdrop-blur-sm dark:border-white/15 dark:bg-white/10" aria-live="polite">
                 <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
                   {formatRupiah(layanan.harga_per_kg)} per {layanan.satuan}
                 </p>
@@ -112,7 +112,7 @@ export function EstimasiBiaya({ daftar, memuat, error, pilihan, onUbah, onPakai 
                 variant="primary"
                 size="lg"
                 onClick={onPakai}
-                className="mt-5 min-h-12 w-full font-bold"
+                className="mt-4 min-h-12 w-full font-bold"
               >
                 Pakai estimasi ini
               </LiquidButton>

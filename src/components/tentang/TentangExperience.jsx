@@ -120,17 +120,6 @@ const PERAN_PENGGUNA = [
   },
 ];
 
-const STANDAR_TEKNIS = [
-  {
-    judul: 'Integritas Aturan Bisnis di Database',
-    isi: 'Validasi urutan status (trg_cek_urutan_status) dan pencegahan pembayaran berlebih (trg_cek_pembayaran dengan penguncian FOR UPDATE) ditegakkan langsung oleh PostgreSQL melalui CHECK constraint, GENERATED ALWAYS column, dan trigger.',
-  },
-  {
-    judul: 'Autentikasi & Jejak Audit Pengguna',
-    isi: 'Akses internal dilindungi sesi cookie bertanda tangan HMAC-SHA256 serta hashing kata sandi scrypt, lengkap dengan pencatatan pelaku (dicatat_oleh) pada setiap pembuatan pesanan, perubahan status, dan pembayaran.',
-  },
-];
-
 function IkonSolusi({ jenis }) {
   const cls = 'h-5 w-5 text-[#235DDF] dark:text-[#A5F3FC]';
   switch (jenis) {
@@ -189,14 +178,14 @@ export function TentangExperience() {
       <CleanGlassBackdrop />
       <PublicHeader />
 
-      <main className="relative z-[2] pt-24">
+      <main className="relative z-[2] pt-22">
         {/* Hero Tentang Kilora */}
-        <section className="px-4 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-10">
+        <section className="px-4 pb-8 pt-4 sm:px-6 sm:pb-9 sm:pt-6">
           <div className="mx-auto max-w-6xl">
-            <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.14]">
+            <h1 className="max-w-3xl text-[clamp(1.75rem,1.25rem+2.2vw,2.65rem)] font-extrabold leading-[1.14] tracking-tight text-slate-900 dark:text-white">
               Sistem operasional laundry yang terstruktur, cepat, dan transparan.
             </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base">
+            <p className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base">
               Kilora Laundry menyatukan pengalaman pelanggan di beranda dengan kendali operasional kasir dan admin—mulai dari estimasi biaya, pengiriman permintaan online, pemantauan tahapan cuci, hingga pencatatan pembayaran bertahap dan laporan pendapatan.
             </p>
 
@@ -209,11 +198,11 @@ export function TentangExperience() {
               </LiquidButton>
             </div>
 
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {SOROTAN_SISTEM.map((item) => (
-                <div key={item.nilai} className="glass-card rounded-2xl p-4">
+                <div key={item.nilai} className="glass-card rounded-2xl p-4 sm:p-5">
                   <p className="text-sm font-extrabold text-[#235DDF] dark:text-[#A5F3FC]">{item.nilai}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{item.keterangan}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{item.keterangan}</p>
                 </div>
               ))}
             </div>
@@ -221,24 +210,22 @@ export function TentangExperience() {
         </section>
 
         {/* Solusi yang diselesaikan sistem */}
-        <section id="solusi" className="border-t border-slate-900/10 px-4 py-10 dark:border-white/10 sm:px-6 sm:py-12">
+        <section id="solusi" className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-9">
           <div className="mx-auto max-w-6xl">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                Yang Diselesaikan Sistem Ini
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                Dirancang untuk menghilangkan pencatatan manual yang rawan selisih hitungan, status cucian yang tidak jelas, dan tagihan yang terlewat.
-              </p>
-            </div>
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+              Yang Diselesaikan Sistem Ini
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+              Dirancang untuk menghilangkan pencatatan manual yang rawan selisih hitungan, status cucian yang tidak jelas, dan tagihan yang terlewat.
+            </p>
 
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {SOLUSI.map((item) => (
                 <li key={item.judul} className="glass-card rounded-2xl p-5">
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#235DDF]/10 dark:bg-[#A5F3FC]/10">
                     <IkonSolusi jenis={item.ikon} />
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{item.judul}</h3>
+                  <h3 className="mt-3.5 text-base font-bold text-slate-900 dark:text-white">{item.judul}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.deskripsi}</p>
                 </li>
               ))}
@@ -247,22 +234,18 @@ export function TentangExperience() {
         </section>
 
         {/* Alur kerja operasional & jalur status */}
-        <section id="alur" className="border-t border-slate-900/10 px-4 py-10 dark:border-white/10 sm:px-6 sm:py-12">
+        <section id="alur" className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-9">
           <div className="mx-auto max-w-6xl">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div>
-                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                  Alur Kerja Operasional
-                </h2>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                  Lima langkah standar dari penerimaan cucian hingga pelaporan pendapatan.
-                </p>
-              </div>
-            </div>
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+              Alur Kerja Operasional
+            </h2>
+            <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+              Lima langkah standar dari penerimaan cucian hingga pelaporan pendapatan.
+            </p>
 
-            <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <ol className="mt-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
               {LANGKAH_OPERASIONAL.map((langkah, i) => (
-                <li key={langkah.judul} className="glass-card rounded-2xl p-4">
+                <li key={langkah.judul} className="glass-card rounded-2xl p-4 sm:p-5 last:sm:col-span-2 last:lg:col-span-1">
                   <span className="text-xs font-bold text-[#235DDF] dark:text-[#A5F3FC]">Langkah {i + 1}</span>
                   <h3 className="mt-1 text-sm font-bold text-slate-900 dark:text-white">{langkah.judul}</h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{langkah.ringkas}</p>
@@ -270,9 +253,9 @@ export function TentangExperience() {
               ))}
             </ol>
 
-            <div className="mt-5 grid gap-3 lg:grid-cols-3">
+            <div className="mt-4 grid gap-3.5 md:grid-cols-3">
               {JALUR_LAYANAN.map((item) => (
-                <div key={item.nama} className="glass-panel rounded-2xl p-4">
+                <div key={item.nama} className="glass-panel rounded-2xl p-4 sm:p-5">
                   <p className="text-xs font-bold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">
                     {item.nama}
                   </p>
@@ -284,31 +267,29 @@ export function TentangExperience() {
         </section>
 
         {/* Peran pengguna */}
-        <section id="peran" className="border-t border-slate-900/10 px-4 py-10 dark:border-white/10 sm:px-6 sm:py-12">
+        <section id="peran" className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-9">
           <div className="mx-auto max-w-6xl">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                Peran Pengguna
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                Setiap peran mendapatkan ruang kerja dan batas akses yang jelas sesuai kebutuhan operasional.
-              </p>
-            </div>
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+              Peran Pengguna
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">
+              Setiap peran mendapatkan ruang kerja dan batas akses yang jelas sesuai kebutuhan operasional.
+            </p>
 
-            <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            <div className="mt-5 grid gap-4 md:grid-cols-3">
               {PERAN_PENGGUNA.map((item) => (
-                <article key={item.peran} className="glass-panel flex flex-col items-start rounded-3xl p-6">
-                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">{item.peran}</h3>
+                <article key={item.peran} className="glass-panel flex flex-col items-start rounded-3xl p-5 sm:p-6">
+                  <h3 className="text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">{item.peran}</h3>
                   <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">{item.ringkas}</p>
-                  <ul className="mt-4 flex-1 space-y-2 text-sm text-slate-700 dark:text-slate-200">
+                  <ul className="mt-3.5 flex-1 space-y-2 text-sm text-slate-700 dark:text-slate-200">
                     {item.poin.map((p) => (
                       <li key={p} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#235DDF] dark:bg-[#A5F3FC]" aria-hidden="true" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#235DDF] dark:bg-[#A5F3FC]" aria-hidden="true" />
                         <span>{p}</span>
                       </li>
                     ))}
                   </ul>
-                  <LiquidButton asChild variant="primary" size="lg" className="mt-6 min-h-11 font-bold">
+                  <LiquidButton asChild variant="primary" size="lg" className="mt-5 min-h-11 font-bold">
                     <Link href={item.ctaHref}>{item.ctaLabel}</Link>
                   </LiquidButton>
                 </article>
@@ -317,14 +298,14 @@ export function TentangExperience() {
           </div>
         </section>
 
-        {/* Standar teknis & ajakan mulai */}
-        <section id="standar" className="border-t border-slate-900/10 px-4 py-10 dark:border-white/10 sm:px-6 sm:py-12">
-          <div className="mx-auto max-w-6xl space-y-6">
-            <div className="glass-panel flex flex-col items-start justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
+        {/* Ajakan mulai */}
+        <section id="mulai" className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-9">
+          <div className="mx-auto max-w-6xl">
+            <div className="glass-panel flex flex-col items-start justify-between gap-4 rounded-3xl p-5 sm:flex-row sm:items-center sm:p-7">
               <div>
-                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
+                <h2 className="text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">
                   Siap menggunakan Kilora Laundry?
-                </h3>
+                </h2>
                 <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
                   Coba kalkulator estimasi biaya di beranda atau masuk ke portal operasional untuk mengelola pesanan.
                 </p>

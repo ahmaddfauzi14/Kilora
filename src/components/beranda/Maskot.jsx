@@ -8,7 +8,7 @@ import { LiquidButton } from '@/components/ui/liquid-glass-button';
 
 const KiloCanvas = dynamic(() => import('@/components/beranda/KiloCanvas'), {
   ssr: false,
-  loading: () => <div className="h-80 w-full sm:h-96" />,
+  loading: () => <div className="h-76 w-full sm:h-88" />,
 });
 
 const SAPAAN_AWAL = 'Haiii, aku Kilo! Elus kepalaku, dong~';

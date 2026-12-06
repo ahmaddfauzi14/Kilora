@@ -49,12 +49,12 @@ export function LandingExperience() {
         <section
           id="beranda"
           aria-label="Beranda Kilora Laundry"
-          className="relative z-[2] px-4 pb-8 pt-24 sm:px-6 sm:pb-10"
+          className="relative z-[2] px-4 pb-6 pt-22 sm:px-6 sm:pb-8 sm:pt-24"
         >
           <div className="mx-auto max-w-6xl">
-            <div className="grid items-center gap-8 py-4 sm:py-8 md:grid-cols-[1.1fr_1fr]">
+            <div className="grid items-center gap-7 py-3 sm:py-5 md:grid-cols-[1.1fr_1fr]">
               <div className="text-center md:text-left">
-                <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+                <h1 className="text-[clamp(1.75rem,1.25rem+2.3vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-slate-900 dark:text-white">
                   Laundry bersih, status mudah dilacak
                 </h1>
                 <p className="mx-auto mt-3 max-w-xl text-sm font-medium text-slate-700 dark:text-slate-300 sm:text-base md:mx-0">
@@ -84,21 +84,21 @@ export function LandingExperience() {
             onPakai={keForm}
           />
 
-          <section className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-10">
+          <section className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-9">
             <div className="mx-auto max-w-6xl">
               <FormPermintaan daftar={daftarLayanan} pilihan={pilihan} onUbah={setPilihan} />
             </div>
           </section>
 
-          <section className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-10">
+          <section className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-9">
             <div className="mx-auto max-w-6xl">
               <LacakPesanan />
             </div>
           </section>
 
-          <section className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-10">
+          <section className="border-t border-slate-900/10 px-4 py-8 dark:border-white/10 sm:px-6 sm:py-9">
             <div className="mx-auto max-w-6xl">
-              <div className="glass-panel flex flex-col items-start justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
+              <div className="glass-panel flex flex-col items-start justify-between gap-4 rounded-3xl p-5 sm:flex-row sm:items-center sm:p-7">
                 <div className="max-w-2xl">
                   <h2 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
                     Mengenal Sistem Kilora Lebih Dekat

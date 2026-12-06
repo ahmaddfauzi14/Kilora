@@ -93,7 +93,7 @@ export function PublicHeader() {
       <div ref={progressBarRef} className="scroll-progress-bar" aria-hidden="true" />
 
       <header className="nav-apung nav-apung-tengah fixed inset-x-0 top-0 z-40" data-apung={digulir}>
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-4 sm:gap-4 sm:px-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3.5 sm:gap-4 sm:px-6">
           <Link href="/" className="flex items-center">
             <KiloraLogo size={38} hideSubtitleOnMobile />
           </Link>
@@ -169,8 +169,8 @@ export function PublicFooter() {
 
   return (
     <footer className="glass-nav relative z-[2] border-t border-slate-900/10 border-b-0 dark:border-white/10">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-10">
           {/* Identitas & deskripsi singkat Kilora */}
           <div className="max-w-md">
             <Link
@@ -189,21 +189,21 @@ export function PublicFooter() {
               </span>
             </Link>
 
-            <p className="mt-4 text-sm font-bold text-slate-900 dark:text-white">
+            <p className="mt-3 text-sm font-bold text-slate-900 dark:text-white">
               Sistem Manajemen Laundry Kilora
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm">
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400 sm:text-sm">
               Ruang operasional kasir dan pelanggan untuk laundry kiloan maupun satuan, dilengkapi estimasi biaya, permintaan online, dan pelacakan status cucian.
             </p>
           </div>
 
           {/* Dua kolom tautan navigasi */}
-          <div className="grid grid-cols-2 gap-10 sm:gap-16">
+          <div className="grid grid-cols-2 gap-8 sm:gap-14">
             <nav aria-label="Tautan cepat">
               <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                 Tautan Cepat
               </h2>
-              <ul className="mt-3 space-y-1.5">
+              <ul className="mt-2.5 space-y-1">
                 {TAUTAN_FOOTER_CEPAT.map((item) => (
                   <FooterNavItem
                     key={item.href}
@@ -220,7 +220,7 @@ export function PublicFooter() {
               <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
                 Tentang
               </h2>
-              <ul className="mt-3 space-y-1.5">
+              <ul className="mt-2.5 space-y-1">
                 {TAUTAN_FOOTER_TENTANG.map((item) => (
                   <FooterNavItem key={item.href} {...item} />
                 ))}
@@ -229,7 +229,7 @@ export function PublicFooter() {
           </div>
         </div>
 
-        <hr className="my-8 border-slate-900/10 dark:border-white/10" />
+        <hr className="my-6 border-slate-900/10 dark:border-white/10" />
 
         {/* Baris hak cipta & tautan repositori */}
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

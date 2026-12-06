@@ -705,5 +705,5 @@ export default function KiloCanvas({ apiRef, onKejadian, onGagal }) {
     };
   }, [apiRef]);
 
-  return <div ref={wadahRef} aria-hidden="true" className="h-80 w-full sm:h-96" />;
+  return <div ref={wadahRef} aria-hidden="true" className="h-76 w-full sm:h-88" />;
 }

@@ -58,14 +58,19 @@ function buatDial() {
  * Timbangan 3D: piringan turun berpegas, jarum berputar, dan tumpukan cucian bertambah
  * mengikuti nilai slider.
  */
-export default function TimbanganCanvas({ jumlah, maksimal }) {
+export default function TimbanganCanvas({ jumlah, maksimal, onGagal }) {
   const containerRef = useRef(null);
   const nilaiRef = useRef({ jumlah, maksimal });
+  const onGagalRef = useRef(onGagal);
   const [gagal, setGagal] = useState(false);
 
   useEffect(() => {
     nilaiRef.current = { jumlah, maksimal };
   }, [jumlah, maksimal]);
+
+  useEffect(() => {
+    onGagalRef.current = onGagal;
+  }, [onGagal]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -75,7 +80,10 @@ export default function TimbanganCanvas({ jumlah, maksimal }) {
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch {
-      queueMicrotask(() => setGagal(true));
+      queueMicrotask(() => {
+        setGagal(true);
+        onGagalRef.current?.();
+      });
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -237,5 +245,5 @@ export default function TimbanganCanvas({ jumlah, maksimal }) {
 
   if (gagal) return null;
 
-  return <div ref={containerRef} aria-hidden="true" className="h-64 w-full sm:h-80" />;
+  return <div ref={containerRef} aria-hidden="true" className="h-60 w-full sm:h-76" />;
 }
