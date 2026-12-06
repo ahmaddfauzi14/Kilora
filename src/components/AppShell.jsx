@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { useAuth } from '@/components/AuthProvider';
+import { isPublicPath, useAuth } from '@/components/AuthProvider';
 import { CleanGlassBackdrop } from '@/components/CleanGlassBackdrop';
 import { KiloraLogo } from '@/components/KiloraLogo';
 import { ThemeToggleButton } from '@/components/ThemeProvider';
@@ -208,7 +208,7 @@ export function AppShell({ title, subtitle, actions, children }) {
     }
   }, [drawerOpen]);
 
-  if (pathname === '/login' || pathname === '/') {
+  if (isPublicPath(pathname)) {
     return <main className="min-h-dvh">{children}</main>;
   }
 

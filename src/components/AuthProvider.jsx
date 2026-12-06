@@ -5,7 +5,13 @@ import { usePathname, useRouter } from 'next/navigation';
 import { apiClient } from '@/lib/api-client';
 
 const AuthContext = createContext(null);
-const PUBLIC_PATHS = ['/', '/login'];
+const PUBLIC_PATHS = ['/', '/login', '/tentang'];
+
+export function isPublicPath(pathname) {
+  if (!pathname) return false;
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return PUBLIC_PATHS.includes(normalized);
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -46,8 +52,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     if (loading) return;
-    const isPublic = PUBLIC_PATHS.includes(pathname);
-    if (!user && !isPublic) {
+    if (!user && !isPublicPath(pathname)) {
       router.replace('/login');
     } else if (user && pathname === '/login') {
       router.replace('/dashboard');
