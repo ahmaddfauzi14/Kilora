@@ -4,11 +4,10 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { buatLetupan, KataMelayang } from '@/components/beranda/KataMelayang';
-import { LiquidButton } from '@/components/ui/liquid-glass-button';
 
 const KiloCanvas = dynamic(() => import('@/components/beranda/KiloCanvas'), {
   ssr: false,
-  loading: () => <div className="h-76 w-full sm:h-88" />,
+  loading: () => <div className="h-84 w-full sm:h-[26rem]" />,
 });
 
 const SAPAAN_AWAL = 'Haiii, aku Kilo! Elus kepalaku, dong~';
@@ -47,18 +46,7 @@ const UCAPAN = {
   pesta: 'PESTA BUSA! Kamu hebat!',
 };
 
-const TOMBOL = [
-  ['lambai', 'Lambai'],
-  ['lompat', 'Lompat'],
-  ['joget', 'Joget'],
-  ['salto', 'Salto'],
-  ['terbang', 'Terbang'],
-  ['tepuk', 'Tepuk'],
-  ['cium', 'Cium'],
-  ['mandi', 'Mandi'],
-];
-
-/** Maskot Kilo 3D beserta balon ucapannya. */
+/** Maskot Kilo 3D beserta balon ucapan dan tulisan gelembung interaktif di sekelilingnya. */
 export function Maskot() {
   const apiRef = useRef(null);
   const tipsKe = useRef(0);
@@ -92,40 +80,24 @@ export function Maskot() {
 
   return (
     <div className="flex min-w-0 flex-col items-center">
-      <p className="maskot-ucapan relative flex min-h-16 w-full max-w-[18rem] items-center justify-center rounded-2xl border border-[#2C62D8]/25 bg-white/80 px-4 py-2.5 text-center text-sm font-semibold text-slate-800 shadow-lg shadow-[#2C62D8]/15 dark:border-white/20 dark:bg-white/10 dark:text-white">
+      <p className="maskot-ucapan relative flex min-h-16 w-full max-w-xs items-center justify-center rounded-2xl border border-[#2C62D8]/25 bg-white/80 px-4 py-2.5 text-center text-sm font-semibold text-slate-800 shadow-lg shadow-[#2C62D8]/15 dark:border-white/20 dark:bg-white/10 dark:text-white sm:text-base">
         <span key={ucapan} className="maskot-teks">
           {ucapan}
         </span>
       </p>
 
       {gagal ? (
-        <Image src="/kilora-icon.png" alt="Logo Kilora Laundry" width={200} height={200} className="my-6" />
+        <Image src="/kilora-icon.png" alt="Logo Kilora Laundry" width={240} height={240} className="my-6" />
       ) : (
-        <>
-          <div className="@container relative w-full overflow-x-clip">
-            <KiloCanvas apiRef={apiRef} onKejadian={saatKejadian} onGagal={saatGagal} />
-            <KataMelayang
-              letupan={letupan}
-              onSelesai={hapusLetupan}
-              onAksi={ajak}
-              tidur={ucapan === UCAPAN.tidur}
-            />
-          </div>
-          <div role="group" aria-label="Ajak Kilo bergerak" className="grid w-full max-w-sm grid-cols-4 gap-2">
-            {TOMBOL.map(([nama, label]) => (
-              <LiquidButton
-                key={nama}
-                type="button"
-                size="sm"
-                variant="default"
-                onClick={() => ajak(nama)}
-                className="min-h-10 w-full px-1 font-semibold"
-              >
-                {label}
-              </LiquidButton>
-            ))}
-          </div>
-        </>
+        <div className="@container relative w-full overflow-x-clip">
+          <KiloCanvas apiRef={apiRef} onKejadian={saatKejadian} onGagal={saatGagal} />
+          <KataMelayang
+            letupan={letupan}
+            onSelesai={hapusLetupan}
+            onAksi={ajak}
+            tidur={ucapan === UCAPAN.tidur}
+          />
+        </div>
       )}
     </div>
   );

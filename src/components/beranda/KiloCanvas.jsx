@@ -301,9 +301,9 @@ export default function KiloCanvas({ apiRef, onKejadian, onGagal }) {
       renderer.setSize(w, h);
       kamera.aspect = w / h;
       // Mundur bila wadah sempit agar tangan tidak terpotong
-      const jarak = Math.max(9.2, 3.7 / (0.536 * kamera.aspect));
-      kamera.position.set(0, 2.5, jarak);
-      kamera.lookAt(0, 2.08, 0);
+      const jarak = Math.max(8.1, 3.35 / (0.536 * kamera.aspect));
+      kamera.position.set(0, 2.4, jarak);
+      kamera.lookAt(0, 2.02, 0);
       kamera.updateProjectionMatrix();
     };
     const pengamatUkuran = new ResizeObserver(ukur);
@@ -705,5 +705,5 @@ export default function KiloCanvas({ apiRef, onKejadian, onGagal }) {
     };
   }, [apiRef]);
 
-  return <div ref={wadahRef} aria-hidden="true" className="h-76 w-full sm:h-88" />;
+  return <div ref={wadahRef} aria-hidden="true" className="h-84 w-full sm:h-[26rem]" />;
 }

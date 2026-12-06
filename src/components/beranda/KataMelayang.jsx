@@ -17,14 +17,14 @@ const DAFTAR_WARNA = Object.values(WARNA);
 
 // [kata, gerakan Kilo, warna, posisi, miring, hanya untuk wadah lebar]
 const STIKER = [
-  ['Wangi!', 'cium', WARNA.merah, { left: '1%', top: '7%' }, -10],
-  ['Bersih~', 'tepuk', WARNA.biru, { right: '1%', top: '12%' }, 9],
-  ['Segar!', 'mandi', WARNA.toska, { left: '3%', top: '33%' }, 7],
-  ['Kilat!', 'salto', WARNA.jingga, { right: '2%', top: '38%' }, -8],
-  ['Rapi', 'lambai', WARNA.ungu, { left: '1%', top: '61%' }, -6, true],
-  ['Wush~', 'terbang', WARNA.biru, { right: '1%', top: '65%' }, 10, true],
-  ['Plop!', 'lompat', WARNA.toska, { left: '5%', top: '85%' }, 8],
-  ['Kinclong', 'joget', WARNA.merah, { right: '4%', top: '87%' }, -7],
+  ['Wangi!', 'cium', WARNA.merah, { left: '2%', top: '6%' }, -9],
+  ['Bersih~', 'tepuk', WARNA.biru, { right: '2%', top: '10%' }, 8],
+  ['Segar!', 'mandi', WARNA.toska, { left: '3%', top: '32%' }, 6],
+  ['Kilat!', 'salto', WARNA.jingga, { right: '2%', top: '36%' }, -7],
+  ['Rapi', 'lambai', WARNA.ungu, { left: '2%', top: '59%' }, -6, true],
+  ['Wush~', 'terbang', WARNA.biru, { right: '2%', top: '63%' }, 9, true],
+  ['Plop!', 'lompat', WARNA.toska, { left: '5%', top: '83%' }, 7],
+  ['Kinclong', 'joget', WARNA.merah, { right: '4%', top: '84%' }, -6],
 ];
 
 const KERLIP = [
@@ -85,50 +85,53 @@ export function buatLetupan(nama, data, di, nomor) {
 
 export function KataMelayang({ letupan, onSelesai, onAksi, tidur }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
-      {KERLIP.map((posisi, i) => (
-        <span
-          key={i}
-          className="kata-kerlip absolute text-sm text-[#2C62D8]/60 dark:text-cyan-200/70"
-          style={{ ...posisi, animationDelay: `${i * 0.55}s` }}
-        >
-          ✦
-        </span>
-      ))}
+    <div className="pointer-events-none absolute inset-0 select-none">
+      <div aria-hidden="true">
+        {KERLIP.map((posisi, i) => (
+          <span
+            key={i}
+            className="kata-kerlip absolute text-base text-[#2C62D8]/65 dark:text-cyan-200/75 @sm:text-lg"
+            style={{ ...posisi, animationDelay: `${i * 0.55}s` }}
+          >
+            ✦
+          </span>
+        ))}
+      </div>
 
       {STIKER.map(([kata, aksi, warna, posisi, miring, hanyaLebar], i) => (
         <button
           key={kata}
           type="button"
-          tabIndex={-1}
           onClick={() => onAksi(aksi)}
-          className={`kata-apung pointer-events-auto absolute cursor-pointer rounded-full border border-white/80 bg-white/75 px-2 py-1 text-[11px] font-extrabold shadow-md shadow-[#2C62D8]/15 hover:scale-115 active:scale-95 @sm:px-3 @sm:text-sm dark:border-white/20 dark:bg-white/10 ${warna} ${hanyaLebar ? 'hidden @sm:block' : ''}`}
+          className={`kata-apung pointer-events-auto absolute min-h-8 cursor-pointer rounded-full border border-white/85 bg-white/85 px-3 py-1 text-xs font-extrabold shadow-lg shadow-[#2C62D8]/15 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235DDF] active:scale-95 @sm:min-h-10 @sm:px-4 @sm:py-1.5 @sm:text-base dark:border-white/25 dark:bg-white/15 dark:focus-visible:outline-[#A5F3FC] ${warna} ${hanyaLebar ? 'hidden @sm:inline-flex @sm:items-center' : 'inline-flex items-center'}`}
           style={{ ...posisi, rotate: `${miring}deg`, animationDelay: `${i * -0.7}s` }}
         >
           {kata}
         </button>
       ))}
 
-      {letupan.map((l) => (
-        <span
-          key={l.id}
-          onAnimationEnd={() => onSelesai(l.id)}
-          className={`kata-letus absolute whitespace-nowrap text-lg font-black @sm:text-2xl ${l.warna}`}
-          style={{ left: `${l.x}%`, top: `${l.y}%`, rotate: `${l.miring}deg`, animationDelay: `${l.jeda}s` }}
-        >
-          {l.teks}
-        </span>
-      ))}
+      <div aria-hidden="true">
+        {letupan.map((l) => (
+          <span
+            key={l.id}
+            onAnimationEnd={() => onSelesai(l.id)}
+            className={`kata-letus absolute whitespace-nowrap text-xl font-black @sm:text-3xl ${l.warna}`}
+            style={{ left: `${l.x}%`, top: `${l.y}%`, rotate: `${l.miring}deg`, animationDelay: `${l.jeda}s` }}
+          >
+            {l.teks}
+          </span>
+        ))}
 
-      {tidur ? (
-        <div className="absolute right-[24%] top-[12%] font-black text-[#235DDF] dark:text-[#a9c8ff]">
-          {['text-sm', 'text-xl', 'text-3xl'].map((ukuran, i) => (
-            <span key={ukuran} className={`kata-ngorok inline-block ${ukuran}`} style={{ animationDelay: `${i * 0.45}s` }}>
-              z
-            </span>
-          ))}
-        </div>
-      ) : null}
+        {tidur ? (
+          <div className="absolute right-[24%] top-[12%] font-black text-[#235DDF] dark:text-[#a9c8ff]">
+            {['text-sm', 'text-xl', 'text-3xl'].map((ukuran, i) => (
+              <span key={ukuran} className={`kata-ngorok inline-block ${ukuran}`} style={{ animationDelay: `${i * 0.45}s` }}>
+                z
+              </span>
+            ))}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

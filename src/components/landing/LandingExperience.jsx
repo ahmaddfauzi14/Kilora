@@ -52,7 +52,7 @@ export function LandingExperience() {
           className="relative z-[2] px-4 pb-6 pt-22 sm:px-6 sm:pb-8 sm:pt-24"
         >
           <div className="mx-auto max-w-6xl">
-            <div className="grid items-center gap-7 py-3 sm:py-5 md:grid-cols-[1.1fr_1fr]">
+            <div className="grid items-center gap-7 py-3 sm:py-5 md:grid-cols-[1fr_1.15fr]">
               <div className="text-center md:text-left">
                 <h1 className="text-[clamp(1.75rem,1.25rem+2.3vw,2.75rem)] font-extrabold leading-[1.12] tracking-tight text-slate-900 dark:text-white">
                   Laundry bersih, status mudah dilacak
