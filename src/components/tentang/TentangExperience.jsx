@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useAuth } from '@/components/AuthProvider';
 import { CleanGlassBackdrop } from '@/components/CleanGlassBackdrop';
-import { PublicFooter, PublicHeader } from '@/components/landing/PublicChrome';
+import { getPrimaryCta, PublicFooter, PublicHeader } from '@/components/landing/PublicChrome';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 
 const SOROTAN_SISTEM = [
@@ -95,7 +95,6 @@ const PERAN_PENGGUNA = [
     ],
     ctaHref: '/#lacak',
     ctaLabel: 'Lacak Pesanan',
-    isRoute: true,
   },
   {
     peran: 'Petugas / Kasir',
@@ -107,7 +106,6 @@ const PERAN_PENGGUNA = [
     ],
     ctaHref: '/permintaan',
     ctaLabel: 'Buka Permintaan',
-    isRoute: true,
   },
   {
     peran: 'Admin',
@@ -119,7 +117,6 @@ const PERAN_PENGGUNA = [
     ],
     ctaHref: '/laporan',
     ctaLabel: 'Buka Laporan',
-    isRoute: true,
   },
 ];
 
@@ -185,8 +182,7 @@ function IkonSolusi({ jenis }) {
 
 export function TentangExperience() {
   const { user } = useAuth();
-  const primaryCtaHref = user ? '/dashboard' : '/login';
-  const primaryCtaLabel = user ? 'Buka Dashboard' : 'Masuk ke Sistem';
+  const cta = getPrimaryCta(user);
 
   return (
     <div className="relative min-h-dvh text-slate-900 dark:text-slate-100">
@@ -197,10 +193,6 @@ export function TentangExperience() {
         {/* Hero Tentang Kilora */}
         <section className="px-4 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-10">
           <div className="mx-auto max-w-6xl">
-            <div className="glass-panel rounded-3xl p-6 sm:p-10">
-              <p className="inline-flex items-center rounded-full border border-[#235DDF]/25 bg-[#235DDF]/10 px-3 py-1 text-xs font-bold tracking-wide text-[#235DDF] dark:border-[#A5F3FC]/25 dark:bg-[#A5F3FC]/10 dark:text-[#A5F3FC]">
-                Tentang Kilora Laundry
-              </p>
               <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.14]">
                 Sistem operasional laundry yang terstruktur, cepat, dan transparan.
               </h1>
@@ -364,7 +356,7 @@ export function TentangExperience() {
                   <Link href="/#pesan">Kirim Permintaan</Link>
                 </LiquidButton>
                 <LiquidButton asChild size="lg" variant="primary" className="min-h-11 font-bold">
-                  <Link href={primaryCtaHref}>{primaryCtaLabel}</Link>
+                  <Link href={cta.href}>{cta.label}</Link>
                 </LiquidButton>
               </div>
             </div>

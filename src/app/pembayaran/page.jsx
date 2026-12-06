@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { apiClient } from '@/lib/api-client';
+import { METODE_PEMBAYARAN } from '@/lib/constants';
 import { formatRupiah, formatTanggalWaktu } from '@/lib/format';
 import { useFormAria } from '@/lib/useFormAria';
 import { AppShell } from '@/components/AppShell';
@@ -243,7 +244,7 @@ export default function PembayaranPage() {
             <fieldset>
               <legend className="text-sm font-semibold text-slate-800 dark:text-slate-200">Metode Pembayaran</legend>
               <div className="mt-1.5 flex flex-wrap gap-4">
-                {['Tunai', 'Transfer', 'QRIS'].map((m) => (
+                {METODE_PEMBAYARAN.map((m) => (
                   <label key={m} className="flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium text-slate-800 dark:text-slate-200">
                     <input
                       type="radio"

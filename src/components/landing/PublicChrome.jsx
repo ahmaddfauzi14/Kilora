@@ -31,6 +31,12 @@ const TAUTAN_FOOTER_TENTANG = [
   { href: '/tentang#standar', label: 'Standar Sistem', isRoute: true },
 ];
 
+export function getPrimaryCta(user) {
+  return user
+    ? { href: '/dashboard', label: 'Buka Dashboard', shortLabel: 'Dashboard' }
+    : { href: '/login', label: 'Masuk ke Sistem', shortLabel: 'Masuk' };
+}
+
 const FOOTER_LINK_CLASS =
   'inline-flex min-h-7 items-center rounded text-sm font-semibold text-slate-700 transition-colors hover:text-[#235DDF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#235DDF] dark:text-slate-200 dark:hover:text-[#A5F3FC] dark:focus-visible:outline-[#A5F3FC]';
 
@@ -81,9 +87,7 @@ export function PublicHeader() {
     return () => window.removeEventListener('scroll', onFallbackScroll);
   }, [pathname]);
 
-  const primaryCtaHref = user ? '/dashboard' : '/login';
-  const primaryCtaLabel = user ? 'Buka Dashboard' : 'Masuk ke Sistem';
-  const primaryCtaPendek = user ? 'Dashboard' : 'Masuk';
+  const cta = getPrimaryCta(user);
 
   return (
     <>
@@ -143,9 +147,9 @@ export function PublicHeader() {
               variant="primary"
               className="min-h-10 text-xs font-bold sm:text-sm"
             >
-              <Link href={primaryCtaHref}>
-                <span className="sm:hidden">{primaryCtaPendek}</span>
-                <span className="hidden sm:inline">{primaryCtaLabel}</span>
+              <Link href={cta.href}>
+                <span className="sm:hidden">{cta.shortLabel}</span>
+                <span className="hidden sm:inline">{cta.label}</span>
               </Link>
             </LiquidButton>
           </div>
@@ -162,9 +166,7 @@ export function PublicFooter() {
   const { user } = useAuth();
   const pathname = usePathname();
   const diBeranda = pathname === '/';
-
-  const primaryCtaHref = user ? '/dashboard' : '/login';
-  const primaryCtaLabel = user ? 'Buka Dashboard' : 'Masuk ke Sistem';
+  const cta = getPrimaryCta(user);
 
   return (
     <footer className="glass-nav relative z-[2] border-t border-slate-900/10 border-b-0 dark:border-white/10">
@@ -211,7 +213,7 @@ export function PublicFooter() {
                     isRoute={!diBeranda}
                   />
                 ))}
-                <FooterNavItem href={primaryCtaHref} label={primaryCtaLabel} isRoute />
+                <FooterNavItem href={cta.href} label={cta.label} isRoute />
               </ul>
             </nav>
 

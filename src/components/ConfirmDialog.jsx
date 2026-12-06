@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useId, useRef } from 'react';
+import { useId } from 'react';
+import { useModalDialog } from '@/components/useModalDialog';
 
 /**
  * Dialog konfirmasi berbasis elemen native <dialog> (showModal).
@@ -17,33 +18,9 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }) {
-  const dialogRef = useRef(null);
+  const { dialogRef, handleClose } = useModalDialog(open, onCancel, ['confirm']);
   const titleId = useId();
   const descId = useId();
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (open) {
-      if (!dialog.open) {
-        dialog.returnValue = '';
-        dialog.showModal();
-      }
-    } else if (dialog.open) {
-      dialog.close('programmatic');
-    }
-  }, [open]);
-
-  function handleClose() {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    const val = dialog.returnValue;
-    dialog.returnValue = '';
-    if (val !== 'confirm' && val !== 'programmatic') {
-      onCancel?.();
-    }
-  }
 
   function handleFormSubmit(e) {
     const submitterValue = e.nativeEvent?.submitter?.value;

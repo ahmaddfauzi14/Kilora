@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { apiClient } from '@/lib/api-client';
-import { formatRupiah, formatTanggalWaktu } from '@/lib/format';
+import { METODE_PEMBAYARAN } from '@/lib/constants';
+import { bangunAlurProses, formatRupiah, formatTanggalWaktu } from '@/lib/format';
 import { useFormAria } from '@/lib/useFormAria';
 import { AppShell } from '@/components/AppShell';
 import { useAuth } from '@/components/AuthProvider';
@@ -129,11 +130,7 @@ export default function BuatPesananPage() {
       }
     }
 
-    const alur = ['Diterima'];
-    if (cuci) alur.push('Dicuci');
-    if (kering) alur.push('Dikeringkan');
-    if (setrika) alur.push('Disetrika');
-    alur.push('Selesai', 'Diambil');
+    const alur = bangunAlurProses({ perlu_cuci: cuci, perlu_kering: kering, perlu_setrika: setrika });
 
     return {
       total,
@@ -655,7 +652,7 @@ export default function BuatPesananPage() {
                 <fieldset>
                   <legend className="text-xs font-semibold text-slate-700 dark:text-slate-300">Metode Pembayaran</legend>
                   <div className="mt-1.5 flex flex-wrap gap-3">
-                    {['Tunai', 'Transfer', 'QRIS'].map((m) => (
+                    {METODE_PEMBAYARAN.map((m) => (
                       <label key={m} className="flex min-h-10 cursor-pointer items-center gap-1.5 text-sm font-medium text-slate-800 dark:text-slate-200">
                         <input
                           type="radio"

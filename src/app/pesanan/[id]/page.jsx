@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { use, useEffect, useId, useRef, useState } from 'react';
 import { apiClient } from '@/lib/api-client';
+import { METODE_PEMBAYARAN } from '@/lib/constants';
 import { formatKuantitas, formatRupiah, formatTanggalWaktu } from '@/lib/format';
 import { useFormAria } from '@/lib/useFormAria';
 import { AppShell } from '@/components/AppShell';
@@ -11,6 +12,7 @@ import { StatusBadge } from '@/components/StatusBadge';
 import { Tabel } from '@/components/Tabel';
 import { Timeline } from '@/components/Timeline';
 import { useToast } from '@/components/Toast';
+import { useModalDialog } from '@/components/useModalDialog';
 
 function EditPelangganForm({ idPesanan, order, onClose, onSaved }) {
   const formRef = useRef(null);
@@ -152,37 +154,14 @@ function EditPelangganForm({ idPesanan, order, onClose, onSaved }) {
 }
 
 function DialogEditPelanggan({ open, idPesanan, order, onClose, onSaved }) {
-  const dialogRef = useRef(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open) {
-      if (!dialog.open) {
-        dialog.returnValue = '';
-        dialog.showModal();
-      }
-    } else if (dialog.open) {
-      dialog.close('programmatic');
-    }
-  }, [open]);
-
-  function handleDialogClose() {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    const val = dialog.returnValue;
-    dialog.returnValue = '';
-    if (val !== 'programmatic') {
-      onClose?.();
-    }
-  }
+  const { dialogRef, handleClose } = useModalDialog(open, onClose);
 
   return (
     <dialog
       ref={dialogRef}
       closedby="any"
       aria-label="Ubah Data Pelanggan"
-      onClose={handleDialogClose}
+      onClose={handleClose}
       className="glass-panel m-auto w-[min(32rem,calc(100dvw-2rem))] rounded-2xl p-6 text-slate-900 shadow-2xl dark:text-slate-100"
     >
       {open && order ? (
@@ -527,7 +506,7 @@ export default function DetailPesananPage({ params }) {
                     <fieldset>
                       <legend className="text-xs font-semibold text-slate-700 dark:text-slate-300">Metode Pembayaran</legend>
                       <div className="mt-2 flex flex-wrap gap-3">
-                        {['Tunai', 'Transfer', 'QRIS'].map((m) => (
+                        {METODE_PEMBAYARAN.map((m) => (
                           <label key={m} className="flex min-h-10 cursor-pointer items-center gap-1.5 text-sm font-medium text-slate-800 dark:text-slate-200">
                             <input
                               type="radio"

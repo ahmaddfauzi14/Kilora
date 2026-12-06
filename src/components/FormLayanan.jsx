@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { apiClient } from '@/lib/api-client';
+import { SATUAN_TAMBAHAN } from '@/lib/constants';
 import { useFormAria } from '@/lib/useFormAria';
 import { useToast } from '@/components/Toast';
-
-const SATUAN_OPTIONS = ['pcs', 'stel', 'pasang', 'buah'];
+import { useModalDialog } from '@/components/useModalDialog';
 
 function FormLayananInner({ initialData, onClose, onSaved }) {
   const formRef = useRef(null);
@@ -155,7 +155,7 @@ function FormLayananInner({ initialData, onClose, onSaved }) {
                 onChange={(e) => setSatuan(e.target.value)}
                 className="field-input glass-input mt-1.5 rounded-lg border border-slate-900/15 px-3 py-2 text-slate-900 dark:border-white/20 dark:text-slate-100"
               >
-                {SATUAN_OPTIONS.map((opt) => (
+                {SATUAN_TAMBAHAN.map((opt) => (
                   <option key={opt} value={opt}>
                     {opt}
                   </option>
@@ -299,36 +299,13 @@ function FormLayananInner({ initialData, onClose, onSaved }) {
  * Form modal native <dialog> untuk mengelola layanan kiloan & satuan beserta alur prosesnya.
  */
 export function FormLayanan({ open, initialData = null, onClose, onSaved }) {
-  const dialogRef = useRef(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (open) {
-      if (!dialog.open) {
-        dialog.returnValue = '';
-        dialog.showModal();
-      }
-    } else if (dialog.open) {
-      dialog.close('programmatic');
-    }
-  }, [open]);
-
-  function handleDialogClose() {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    const val = dialog.returnValue;
-    dialog.returnValue = '';
-    if (val !== 'programmatic') {
-      onClose?.();
-    }
-  }
+  const { dialogRef, handleClose } = useModalDialog(open, onClose);
 
   return (
     <dialog
       ref={dialogRef}
       aria-label={initialData ? 'Ubah Layanan & Harga' : 'Tambah Layanan Laundry'}
-      onClose={handleDialogClose}
+      onClose={handleClose}
       className="glass-panel m-auto w-[min(36rem,calc(100dvw-2rem))] rounded-2xl p-6 text-slate-900 shadow-2xl dark:text-slate-100"
     >
       {open ? (

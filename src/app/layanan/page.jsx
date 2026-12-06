@@ -2,22 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { apiClient } from '@/lib/api-client';
-import { formatRupiah } from '@/lib/format';
+import { bangunAlurProses, formatRupiah } from '@/lib/format';
 import { AppShell } from '@/components/AppShell';
 import { useAuth } from '@/components/AuthProvider';
 import { FormLayanan } from '@/components/FormLayanan';
 import { StatusBadge } from '@/components/StatusBadge';
 import { Tabel } from '@/components/Tabel';
 import { useToast } from '@/components/Toast';
-
-function formatProses(row) {
-  const steps = ['Diterima'];
-  if (row.perlu_cuci) steps.push('Dicuci');
-  if (row.perlu_kering) steps.push('Dikeringkan');
-  if (row.perlu_setrika) steps.push('Disetrika');
-  steps.push('Selesai', 'Diambil');
-  return steps.join(' → ');
-}
 
 export default function LayananPage() {
   const { user, isAdmin } = useAuth();
@@ -96,7 +87,11 @@ export default function LayananPage() {
     {
       key: 'proses',
       label: 'Alur Tahap',
-      render: (r) => <span className="text-xs text-slate-600 dark:text-slate-300">{formatProses(r)}</span>,
+      render: (r) => (
+        <span className="text-xs text-slate-600 dark:text-slate-300">
+          {bangunAlurProses(r).join(' → ')}
+        </span>
+      ),
     },
     {
       key: 'is_active',
