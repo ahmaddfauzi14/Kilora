@@ -193,30 +193,29 @@ export function TentangExperience() {
         {/* Hero Tentang Kilora */}
         <section className="px-4 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-10">
           <div className="mx-auto max-w-6xl">
-              <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.14]">
-                Sistem operasional laundry yang terstruktur, cepat, dan transparan.
-              </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base">
-                Kilora Laundry menyatukan pengalaman pelanggan di beranda dengan kendali operasional kasir dan admin—mulai dari estimasi biaya, pengiriman permintaan online, pemantauan tahapan cuci, hingga pencatatan pembayaran bertahap dan laporan pendapatan.
-              </p>
+            <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.65rem] lg:leading-[1.14]">
+              Sistem operasional laundry yang terstruktur, cepat, dan transparan.
+            </h1>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-700 dark:text-slate-300 sm:text-base">
+              Kilora Laundry menyatukan pengalaman pelanggan di beranda dengan kendali operasional kasir dan admin—mulai dari estimasi biaya, pengiriman permintaan online, pemantauan tahapan cuci, hingga pencatatan pembayaran bertahap dan laporan pendapatan.
+            </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
-                <LiquidButton asChild size="lg" variant="primary" className="min-h-11 font-bold">
-                  <Link href="/#estimasi">Hitung Estimasi Biaya</Link>
-                </LiquidButton>
-                <LiquidButton asChild size="lg" variant="default" className="min-h-11 font-semibold">
-                  <a href="#alur">Lihat Alur Kerja</a>
-                </LiquidButton>
-              </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <LiquidButton asChild size="lg" variant="primary" className="min-h-11 font-bold">
+                <Link href="/#estimasi">Hitung Estimasi Biaya</Link>
+              </LiquidButton>
+              <LiquidButton asChild size="lg" variant="default" className="min-h-11 font-semibold">
+                <a href="#alur">Lihat Alur Kerja</a>
+              </LiquidButton>
+            </div>
 
-              <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {SOROTAN_SISTEM.map((item) => (
-                  <div key={item.nilai} className="glass-card rounded-2xl p-4">
-                    <p className="text-sm font-extrabold text-[#235DDF] dark:text-[#A5F3FC]">{item.nilai}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{item.keterangan}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {SOROTAN_SISTEM.map((item) => (
+                <div key={item.nilai} className="glass-card rounded-2xl p-4">
+                  <p className="text-sm font-extrabold text-[#235DDF] dark:text-[#A5F3FC]">{item.nilai}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{item.keterangan}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -259,9 +258,6 @@ export function TentangExperience() {
                   Lima langkah standar dari penerimaan cucian hingga pelaporan pendapatan.
                 </p>
               </div>
-              <p className="rounded-full border border-cyan-600/25 bg-cyan-500/10 px-3.5 py-1 text-xs font-bold text-cyan-800 dark:border-cyan-300/25 dark:text-cyan-200">
-                Aturan utama: pesanan wajib lunas sebelum cucian diambil
-              </p>
             </div>
 
             <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -324,24 +320,6 @@ export function TentangExperience() {
         {/* Standar teknis & ajakan mulai */}
         <section id="standar" className="border-t border-slate-900/10 px-4 py-10 dark:border-white/10 sm:px-6 sm:py-12">
           <div className="mx-auto max-w-6xl space-y-6">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
-                Standar Sistem & Keamanan Data
-              </h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                Dibangun sebagai Proyek Akhir Kelompok 8 dengan Next.js, Tailwind CSS, dan PostgreSQL pada zona waktu WITA (Asia/Makassar).
-              </p>
-            </div>
-
-            <div className="grid gap-4 md:grid-cols-2">
-              {STANDAR_TEKNIS.map((item) => (
-                <div key={item.judul} className="glass-card rounded-2xl p-6">
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">{item.judul}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.isi}</p>
-                </div>
-              ))}
-            </div>
-
             <div className="glass-panel flex flex-col items-start justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
               <div>
                 <h3 className="text-lg font-extrabold text-slate-900 dark:text-white sm:text-xl">

@@ -28,7 +28,6 @@ const TAUTAN_FOOTER_TENTANG = [
   { href: '/tentang', label: 'Tentang Kilora', isRoute: true },
   { href: '/tentang#peran', label: 'Peran Pengguna', isRoute: true },
   { href: '/tentang#alur', label: 'Alur Kerja', isRoute: true },
-  { href: '/tentang#standar', label: 'Standar Sistem', isRoute: true },
 ];
 
 export function getPrimaryCta(user) {
