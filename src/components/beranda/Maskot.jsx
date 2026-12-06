@@ -4,10 +4,11 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { buatLetupan, KataMelayang } from '@/components/beranda/KataMelayang';
+import { SkeletonKanvas } from '@/components/Skeleton';
 
 const KiloCanvas = dynamic(() => import('@/components/beranda/KiloCanvas'), {
   ssr: false,
-  loading: () => <div className="h-84 w-full sm:h-[26rem]" />,
+  loading: () => <SkeletonKanvas label="Memuat maskot 3D..." className="h-84 w-full sm:h-[26rem]" />,
 });
 
 const SAPAAN_AWAL = 'Haiii, aku Kilo! Elus kepalaku, dong~';

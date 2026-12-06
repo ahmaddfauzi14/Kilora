@@ -73,9 +73,11 @@ export function FormPermintaan({ daftar, pilihan, onUbah }) {
             Layanan
             <select
               required
+              disabled={daftar.length === 0}
               value={pilihan.id_layanan ?? ''}
               onChange={(e) => {
                 const baru = daftar.find((l) => l.id_layanan === Number(e.target.value));
+                if (!baru) return;
                 onUbah({
                   id_layanan: baru.id_layanan,
                   jumlah: baru.jenis_layanan === layanan?.jenis_layanan ? pilihan.jumlah : baru.jenis_layanan === 'satuan' ? 1 : 5,
@@ -83,11 +85,15 @@ export function FormPermintaan({ daftar, pilihan, onUbah }) {
               }}
               className={KELAS_INPUT}
             >
-              {daftar.map((l) => (
-                <option key={l.id_layanan} value={l.id_layanan}>
-                  {l.nama_layanan}
-                </option>
-              ))}
+              {daftar.length === 0 ? (
+                <option value="">Memuat daftar layanan...</option>
+              ) : (
+                daftar.map((l) => (
+                  <option key={l.id_layanan} value={l.id_layanan}>
+                    {l.nama_layanan}
+                  </option>
+                ))
+              )}
             </select>
           </label>
           <label className={KELAS_LABEL}>

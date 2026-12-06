@@ -1,6 +1,15 @@
 'use client';
 
-export function KartuRingkasan({ title, value, description, accent = 'blue', className = '' }) {
+import { Skeleton } from '@/components/Skeleton';
+
+export function KartuRingkasan({
+  title,
+  value,
+  description,
+  accent = 'blue',
+  loading = false,
+  className = '',
+}) {
   const accentMap = {
     slate: 'glass-card border-slate-900/15 dark:border-white/15',
     blue: 'glass-card border-[#3770EE]/30 dark:border-[#3770EE]/30',
@@ -21,18 +30,27 @@ export function KartuRingkasan({ title, value, description, accent = 'blue', cla
       >
         {title}
       </p>
-      <p
-        className={`mt-1 whitespace-nowrap font-bold tracking-tight tabular-nums ${
-          isFeatured ? 'text-xl text-white' : 'text-2xl text-slate-900 dark:text-white'
-        }`}
-      >
-        {value}
-      </p>
-      {description ? (
-        <p className={`mt-1 text-xs ${isFeatured ? 'text-cyan-100/90' : 'text-slate-500 dark:text-slate-400'}`}>
-          {description}
-        </p>
-      ) : null}
+      {loading ? (
+        <>
+          <Skeleton className={`mt-2 h-7 w-24 ${isFeatured ? 'opacity-60' : ''}`} />
+          {description ? <Skeleton className={`mt-2 h-3.5 w-32 ${isFeatured ? 'opacity-50' : ''}`} /> : null}
+        </>
+      ) : (
+        <>
+          <p
+            className={`mt-1 whitespace-nowrap font-bold tracking-tight tabular-nums ${
+              isFeatured ? 'text-xl text-white' : 'text-2xl text-slate-900 dark:text-white'
+            }`}
+          >
+            {value}
+          </p>
+          {description ? (
+            <p className={`mt-1 text-xs ${isFeatured ? 'text-cyan-100/90' : 'text-slate-500 dark:text-slate-400'}`}>
+              {description}
+            </p>
+          ) : null}
+        </>
+      )}
     </article>
   );
 }

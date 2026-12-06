@@ -2,6 +2,10 @@
 
 import { useId, useState } from 'react';
 import { BARIS_PER_HALAMAN, Paginasi } from '@/components/Paginasi';
+import { LoadingStatus, Skeleton } from '@/components/Skeleton';
+
+const SKELETON_ROWS = [0, 1, 2, 3, 4];
+const SKELETON_WIDTHS = ['w-28', 'w-36', 'w-24', 'w-20', 'w-32'];
 
 /**
  * Tabel semantik responsif dengan sticky header dan mode kartu pada layar sempit.
@@ -55,11 +59,35 @@ export function Tabel({
           </thead>
           <tbody>
             {loading ? (
-              <tr>
-                <td colSpan={columns.length} className="py-8 text-center text-sm text-slate-600 dark:text-slate-300">
-                  Memuat data...
-                </td>
-              </tr>
+              <>
+                <tr>
+                  <td colSpan={columns.length} className="py-3 text-center">
+                    <LoadingStatus label="Memuat data..." className="justify-center" />
+                  </td>
+                </tr>
+                {SKELETON_ROWS.map((rIdx) => (
+                  <tr key={`skeleton-${rIdx}`} aria-hidden="true">
+                    {columns.map((col, colIdx) => {
+                      const lebar = SKELETON_WIDTHS[(rIdx + colIdx) % SKELETON_WIDTHS.length];
+                      const isi = (
+                        <Skeleton className={`h-4 ${lebar} ${col.align === 'right' ? 'ms-auto' : ''}`} />
+                      );
+                      if (col.isRowHeader || colIdx === 0) {
+                        return (
+                          <th key={col.key} scope="row">
+                            {isi}
+                          </th>
+                        );
+                      }
+                      return (
+                        <td key={col.key} data-label={col.label}>
+                          {isi}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </>
             ) : rows.length === 0 ? (
               <tr>
                 <td colSpan={columns.length} className="py-8 text-center text-sm text-slate-600 dark:text-slate-300">

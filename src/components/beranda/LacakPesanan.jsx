@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { apiClient } from '@/lib/api-client';
 import { formatRupiah, formatTanggalWaktu } from '@/lib/format';
+import { LoadingStatus, Skeleton } from '@/components/Skeleton';
 import { Timeline } from '@/components/Timeline';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 
@@ -58,6 +59,27 @@ export function LacakPesanan() {
         <p role="alert" className="mt-4 rounded-xl border border-red-400/50 bg-red-100/80 px-4 py-3 text-sm text-red-800 backdrop-blur-sm dark:border-red-400/40 dark:bg-red-950/60 dark:text-red-200">
           {error}
         </p>
+      ) : null}
+
+      {mencari ? (
+        <div className="glass-panel mt-4 space-y-4 rounded-3xl p-5">
+          <LoadingStatus label="Mencari status pesanan..." />
+          <div className="space-y-3" aria-hidden="true">
+            <div className="flex items-center justify-between gap-2">
+              <Skeleton className="h-6 w-32" />
+              <Skeleton className="h-5 w-24 rounded-full" />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Skeleton className="h-16 w-full rounded-2xl" />
+              <Skeleton className="h-16 w-full rounded-2xl" />
+            </div>
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <Skeleton key={i} className="h-10 w-full rounded-xl" />
+              ))}
+            </div>
+          </div>
+        </div>
       ) : null}
 
       {hasil ? (

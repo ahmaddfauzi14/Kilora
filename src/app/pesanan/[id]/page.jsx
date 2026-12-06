@@ -9,6 +9,7 @@ import { useFormAria } from '@/lib/useFormAria';
 import { AppShell } from '@/components/AppShell';
 import { useAuth } from '@/components/AuthProvider';
 import { StatusBadge } from '@/components/StatusBadge';
+import { LoadingStatus, Skeleton } from '@/components/Skeleton';
 import { Tabel } from '@/components/Tabel';
 import { Timeline } from '@/components/Timeline';
 import { useToast } from '@/components/Toast';
@@ -350,9 +351,39 @@ export default function DetailPesananPage({ params }) {
         </div>
       ) : null}
 
-      {loading || !order ? (
+      {loading ? (
+        <div className="space-y-4">
+          <LoadingStatus label="Memuat detail pesanan..." />
+          <div className="grid gap-6 @4xl:grid-cols-3" aria-hidden="true">
+            <div className="space-y-6 @4xl:col-span-2">
+              <div className="glass-panel space-y-4 rounded-2xl p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <Skeleton className="h-7 w-40" />
+                  <Skeleton className="h-6 w-24 rounded-full" />
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <Skeleton className="h-16 rounded-xl" />
+                  <Skeleton className="h-16 rounded-xl" />
+                  <Skeleton className="h-16 rounded-xl" />
+                </div>
+              </div>
+              <div className="glass-panel space-y-3 rounded-2xl p-5">
+                <Skeleton className="h-5 w-36" />
+                <Skeleton className="h-10 w-full rounded-xl" />
+                <Skeleton className="h-10 w-full rounded-xl" />
+              </div>
+            </div>
+            <div className="glass-panel space-y-4 rounded-2xl p-5">
+              <Skeleton className="h-5 w-44" />
+              <Skeleton className="h-28 w-full rounded-xl" />
+              <Skeleton className="h-10 w-full rounded-xl" />
+              <Skeleton className="h-10 w-full rounded-xl" />
+            </div>
+          </div>
+        </div>
+      ) : !order ? (
         <div className="glass-panel rounded-xl p-6 text-sm text-slate-600 dark:text-slate-300">
-          {loading ? 'Memuat detail pesanan...' : 'Data pesanan tidak tersedia.'}
+          Data pesanan tidak tersedia.
         </div>
       ) : (
         <div className="grid gap-6 @4xl:grid-cols-3">

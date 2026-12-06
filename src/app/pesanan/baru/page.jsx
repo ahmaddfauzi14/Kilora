@@ -9,6 +9,7 @@ import { useFormAria } from '@/lib/useFormAria';
 import { AppShell } from '@/components/AppShell';
 import { useAuth } from '@/components/AuthProvider';
 import { StatusBadge } from '@/components/StatusBadge';
+import { LoadingStatus, Skeleton } from '@/components/Skeleton';
 import { useToast } from '@/components/Toast';
 
 export default function BuatPesananPage() {
@@ -326,8 +327,30 @@ export default function BuatPesananPage() {
       ) : null}
 
       {loadingInit ? (
-        <div className="glass-panel rounded-xl p-6 text-sm text-slate-600 dark:text-slate-300">
-          Memuat layanan aktif...
+        <div className="space-y-4">
+          <LoadingStatus label="Memuat layanan aktif..." />
+          <div className="grid gap-6 @4xl:grid-cols-3" aria-hidden="true">
+            <div className="space-y-6 @4xl:col-span-2">
+              <div className="glass-panel space-y-4 rounded-2xl p-5">
+                <Skeleton className="h-5 w-40" />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Skeleton className="h-11 rounded-xl" />
+                  <Skeleton className="h-11 rounded-xl" />
+                </div>
+                <Skeleton className="h-20 rounded-xl" />
+              </div>
+              <div className="glass-panel space-y-3 rounded-2xl p-5">
+                <Skeleton className="h-5 w-36" />
+                <Skeleton className="h-12 w-full rounded-xl" />
+                <Skeleton className="h-12 w-full rounded-xl" />
+              </div>
+            </div>
+            <div className="glass-panel space-y-4 rounded-2xl p-5">
+              <Skeleton className="h-5 w-36" />
+              <Skeleton className="h-24 w-full rounded-xl" />
+              <Skeleton className="h-11 w-full rounded-xl" />
+            </div>
+          </div>
         </div>
       ) : (
         <form ref={formRef} onSubmit={handleSubmit} noValidate className="grid gap-6 @4xl:grid-cols-3">

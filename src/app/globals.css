@@ -65,6 +65,8 @@
   --field-invalid-bg: rgb(127 29 29 / 0.35);
   --field-invalid-text: #fca5a5;
   --spinner-track: rgb(255 255 255 / 0.14);
+  --skeleton-base: rgb(148 163 184 / 0.14);
+  --skeleton-highlight: rgb(165 243 252 / 0.2);
 
   --table-bg: rgb(13 18 38 / 0.58);
   --table-head-bg: rgb(18 25 52 / 0.94);
@@ -136,6 +138,8 @@
   --field-invalid-bg: rgb(254 226 226 / 0.72);
   --field-invalid-text: #b91c1c;
   --spinner-track: rgb(15 23 42 / 0.12);
+  --skeleton-base: rgb(35 93 223 / 0.1);
+  --skeleton-highlight: rgb(255 255 255 / 0.72);
 
   --table-bg: rgb(255 255 255 / 0.68);
   --table-head-bg: rgb(248 250 252 / 0.95);
@@ -807,6 +811,55 @@ progress.loading-spinner:indeterminate {
     --_used-spinner-duration: 6s;
     --progress-dash-animation: ;
     --arc-end: 160deg;
+  }
+}
+
+progress.loading-spinner.loading-spinner-sm:indeterminate {
+  --size: 20px;
+  --thickness: 2.5px;
+}
+
+/* Skeleton shimmer untuk status loading saat jaringan lambat */
+.skeleton {
+  position: relative;
+  overflow: clip;
+  background: var(--skeleton-base);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--skeleton-highlight) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .skeleton {
+    border: 1px solid CanvasText;
+    background: Canvas;
+  }
+  .skeleton::after {
+    display: none;
   }
 }
 

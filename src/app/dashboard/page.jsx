@@ -7,6 +7,7 @@ import { formatRupiah, formatTanggalWaktu } from '@/lib/format';
 import { AppShell } from '@/components/AppShell';
 import { useAuth } from '@/components/AuthProvider';
 import { KartuRingkasan } from '@/components/KartuRingkasan';
+import { LoadingStatus, Skeleton } from '@/components/Skeleton';
 import { StatusBadge } from '@/components/StatusBadge';
 import { Tabel } from '@/components/Tabel';
 
@@ -123,41 +124,49 @@ export default function DashboardPage() {
       >
         <KartuRingkasan
           title="Total Pesanan"
-          value={loading ? '...' : data?.jumlah_pesanan ?? 0}
+          value={data?.jumlah_pesanan ?? 0}
           description="Seluruh log pesanan masuk"
           accent="blue"
+          loading={loading}
         />
         <KartuRingkasan
           title="Sedang Diproses"
-          value={loading ? '...' : data?.jumlah_diproses ?? 0}
+          value={data?.jumlah_diproses ?? 0}
           description="Diterima s.d. Disetrika"
           accent="sky"
+          loading={loading}
         />
         <KartuRingkasan
           title="Siap Diambil"
-          value={loading ? '...' : data?.jumlah_selesai ?? 0}
+          value={data?.jumlah_selesai ?? 0}
           description="Status Selesai"
           accent="emerald"
+          loading={loading}
         />
         <KartuRingkasan
           title="Sudah Diambil"
-          value={loading ? '...' : data?.jumlah_diambil ?? 0}
+          value={data?.jumlah_diambil ?? 0}
           description="Pesanan selesai & lunas"
           accent="blue"
+          loading={loading}
         />
         {isAdmin ? (
           <KartuRingkasan
             className="col-span-2 @4xl:col-span-1"
             title="Total Uang Masuk"
-            value={loading ? '...' : formatRupiah(data?.total_uang_masuk ?? 0)}
-            description={`Piutang: ${loading ? '...' : formatRupiah(data?.total_piutang ?? 0)}`}
+            value={formatRupiah(data?.total_uang_masuk ?? 0)}
+            description={`Piutang: ${formatRupiah(data?.total_piutang ?? 0)}`}
             accent="teal"
+            loading={loading}
           />
         ) : null}
       </section>
 
       <section className="glass-panel mt-4 rounded-2xl p-5">
-        <h2 className="mb-4 text-base font-bold text-slate-900 dark:text-white">Beban Pengerjaan</h2>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">Beban Pengerjaan</h2>
+          {loading ? <LoadingStatus label="Memuat ringkasan..." /> : null}
+        </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
           {statusBars.map((bar) => {
@@ -166,16 +175,24 @@ export default function DashboardPage() {
               <div key={bar.label}>
                 <div className="flex items-center justify-between text-xs font-semibold">
                   <span className="text-slate-600 dark:text-slate-300">{bar.label}</span>
-                  <span className="font-bold text-slate-900 tabular-nums dark:text-white">
-                    {loading ? '...' : `${bar.count} (${pct}%)`}
-                  </span>
+                  {loading ? (
+                    <Skeleton className="h-3.5 w-14" />
+                  ) : (
+                    <span className="font-bold text-slate-900 tabular-nums dark:text-white">
+                      {`${bar.count} (${pct}%)`}
+                    </span>
+                  )}
                 </div>
-                <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10">
-                  <div
-                    className={`h-full rounded-full bg-gradient-to-r ${bar.gradient} transition-all duration-500`}
-                    style={{ width: loading ? '0%' : `${Math.max(pct, bar.count > 0 ? 6 : 0)}%` }}
-                  />
-                </div>
+                {loading ? (
+                  <Skeleton className="mt-2.5 h-2.5 w-full rounded-full" />
+                ) : (
+                  <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10">
+                    <div
+                      className={`h-full rounded-full bg-gradient-to-r ${bar.gradient} transition-all duration-500`}
+                      style={{ width: `${Math.max(pct, bar.count > 0 ? 6 : 0)}%` }}
+                    />
+                  </div>
+                )}
               </div>
             );
           })}

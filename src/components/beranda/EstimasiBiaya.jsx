@@ -3,11 +3,12 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { formatKuantitas, formatRupiah } from '@/lib/format';
+import { LoadingStatus, Skeleton, SkeletonKanvas } from '@/components/Skeleton';
 import { LiquidButton } from '@/components/ui/liquid-glass-button';
 
 const TimbanganCanvas = dynamic(() => import('@/components/beranda/TimbanganCanvas'), {
   ssr: false,
-  loading: () => <div className="h-60 w-full sm:h-76" />,
+  loading: () => <SkeletonKanvas label="Memuat timbangan 3D..." className="h-60 w-full sm:h-76" />,
 });
 
 /** Batas slider mengikuti jenis layanan: kiloan 1-20 kg, satuan 1-10 barang. */
@@ -37,7 +38,35 @@ export function EstimasiBiaya({ daftar, memuat, error, pilihan, onUbah, onPakai 
             Daftar layanan belum bisa dimuat: {error}
           </p>
         ) : null}
-        {memuat ? <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">Memuat daftar layanan...</p> : null}
+        {memuat ? (
+          <div className="mt-5 space-y-3">
+            <LoadingStatus label="Memuat daftar layanan..." />
+            <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12" aria-hidden="true">
+              <div className="glass-card flex min-h-60 items-center justify-center rounded-3xl p-4 sm:min-h-76 lg:col-span-6">
+                <Skeleton className="h-full min-h-52 w-full rounded-2xl sm:min-h-68" />
+              </div>
+              <div className="glass-panel flex flex-col justify-between gap-4 rounded-3xl p-5 sm:p-6 lg:col-span-6">
+                <div>
+                  <Skeleton className="h-4 w-20" />
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {[0, 1, 2, 3].map((i) => (
+                      <Skeleton key={i} className="h-10 w-28 rounded-full" />
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <div className="flex items-baseline justify-between">
+                    <Skeleton className="h-4 w-28" />
+                    <Skeleton className="h-7 w-16" />
+                  </div>
+                  <Skeleton className="mt-3 h-4 w-full rounded-full" />
+                </div>
+                <Skeleton className="h-24 w-full rounded-2xl" />
+                <Skeleton className="h-12 w-full rounded-full" />
+              </div>
+            </div>
+          </div>
+        ) : null}
 
         {layanan ? (
           <div className="mt-5 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">

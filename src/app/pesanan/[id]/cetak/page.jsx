@@ -5,6 +5,7 @@ import { use, useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/components/AuthProvider';
 import { InvoiceA4 } from '@/components/resi/InvoiceA4';
 import { StrukKasir } from '@/components/resi/StrukKasir';
+import { LoadingStatus, Skeleton } from '@/components/Skeleton';
 import { apiClient } from '@/lib/api-client';
 
 const FORMAT = [
@@ -108,7 +109,16 @@ export default function CetakResiPage({ params }) {
           {error}
         </p>
       ) : !order ? (
-        <p className="text-center text-sm">Memuat resi...</p>
+        <div className="glass-panel mx-auto max-w-md space-y-4 rounded-2xl p-6">
+          <LoadingStatus label="Memuat data resi..." />
+          <div className="space-y-2.5" aria-hidden="true">
+            <Skeleton className="mx-auto h-5 w-36" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6" />
+            <Skeleton className="h-20 w-full rounded-xl" />
+            <Skeleton className="h-4 w-2/3" />
+          </div>
+        </div>
       ) : (
         <div className="overflow-x-auto print:overflow-visible">
           <div ref={lembarRef} className="mx-auto w-fit">

@@ -167,6 +167,7 @@ export default function PembayaranPage() {
               <select
                 id="bayar-pesanan"
                 required
+                disabled={loading}
                 value={selectedOrderId}
                 onChange={(e) => {
                   setSelectedOrderId(e.target.value);
@@ -175,7 +176,9 @@ export default function PembayaranPage() {
                 data-error="bayar-pesanan-err"
                 className="field-input glass-input mt-1.5 w-full rounded-lg border border-slate-900/15 px-3 py-2 text-slate-900 dark:border-white/20 dark:text-slate-100"
               >
-                <option value="">-- Pilih pesanan ({unpaidOrders.length}) --</option>
+                <option value="">
+                  {loading ? 'Memuat pesanan belum lunas...' : `-- Pilih pesanan (${unpaidOrders.length}) --`}
+                </option>
                 {unpaidOrders.map((o) => (
                   <option key={o.id_pesanan} value={o.id_pesanan}>
                     {o.kode_pesanan} — {o.nama_pelanggan} (Sisa {formatRupiah(o.sisa_tagihan)})

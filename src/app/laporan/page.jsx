@@ -6,6 +6,7 @@ import { formatRupiah, formatTanggal, getTodayWitaDate } from '@/lib/format';
 import { AppShell } from '@/components/AppShell';
 import { useAuth } from '@/components/AuthProvider';
 import { KartuRingkasan } from '@/components/KartuRingkasan';
+import { LoadingStatus, Skeleton } from '@/components/Skeleton';
 import { Tabel } from '@/components/Tabel';
 
 function addDaysYmd(ymd, deltaDays) {
@@ -204,26 +205,45 @@ export default function LaporanPage() {
           <section className="mb-6 grid gap-4 @xl:grid-cols-3">
             <KartuRingkasan
               title="Pesanan Masuk (Rentang)"
-              value={loading ? '...' : data?.ringkasan?.total_pesanan ?? 0}
+              value={data?.ringkasan?.total_pesanan ?? 0}
               description="Pesanan dibuat dalam rentang"
               accent="blue"
+              loading={loading}
             />
             <KartuRingkasan
               title="Nilai Total Tagihan"
-              value={loading ? '...' : formatRupiah(data?.ringkasan?.total_tagihan ?? 0)}
+              value={formatRupiah(data?.ringkasan?.total_tagihan ?? 0)}
               description="Tagihan pesanan dalam rentang"
               accent="sky"
+              loading={loading}
             />
             <KartuRingkasan
               title="Pendapatan Diterima"
-              value={loading ? '...' : formatRupiah(data?.ringkasan?.pendapatan_diterima ?? 0)}
+              value={formatRupiah(data?.ringkasan?.pendapatan_diterima ?? 0)}
               description="Uang masuk berdasarkan tanggal bayar"
               accent="teal"
+              loading={loading}
             />
           </section>
 
           {/* Grafik batang gradasi violet-cyan dari data harian backend */}
-          {harianRows.length > 0 ? (
+          {loading ? (
+            <section className="glass-panel mb-6 rounded-2xl p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-slate-900 dark:text-white">Grafik Pendapatan Harian</h2>
+                <LoadingStatus label="Memuat grafik..." />
+              </div>
+              <div className="mt-4 space-y-3" aria-hidden="true">
+                {[0, 1, 2, 3].map((i) => (
+                  <div key={i} className="grid items-center gap-3 sm:grid-cols-12">
+                    <Skeleton className="h-3.5 w-20 sm:col-span-2" />
+                    <Skeleton className="h-3.5 w-full rounded-full sm:col-span-7" />
+                    <Skeleton className="h-3.5 w-24 sm:col-span-3 sm:ms-auto" />
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : harianRows.length > 0 ? (
             <section className="glass-panel mb-6 rounded-2xl p-5">
               <h2 className="text-base font-bold text-slate-900 dark:text-white">Grafik Pendapatan Harian</h2>
               <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
