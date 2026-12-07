@@ -186,8 +186,9 @@ function FormLayananInner({ initialData, onClose, onSaved }) {
               id="layanan-harga"
               name="harga_per_kg"
               type="number"
+              inputMode="numeric"
               min="0"
-              step="500"
+              step="1"
               required
               value={harga}
               onChange={(e) => setHarga(e.target.value)}

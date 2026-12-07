@@ -319,6 +319,9 @@ export default function DetailPesananPage({ params }) {
     },
   ];
 
+  const sisaTagihanPas = order ? Math.round(Number(order.sisa_tagihan) * 100) / 100 : 0;
+  const sisaAdaPecahan = order ? !Number.isInteger(sisaTagihanPas) : false;
+
   return (
     <AppShell
       title={order ? `Detail Pesanan ${order.kode_pesanan}` : 'Detail Pesanan'}
@@ -513,8 +516,9 @@ export default function DetailPesananPage({ params }) {
                         <input
                           id="detail-jumlah-bayar"
                           type="number"
-                          min="1"
-                          step="500"
+                          inputMode={sisaAdaPecahan ? 'decimal' : 'numeric'}
+                          min={sisaAdaPecahan ? '0.01' : '1'}
+                          step={sisaAdaPecahan ? '0.01' : '1'}
                           required
                           value={jumlahBayar}
                           onChange={(e) => setJumlahBayar(e.target.value)}
@@ -523,7 +527,7 @@ export default function DetailPesananPage({ params }) {
                         />
                         <button
                           type="button"
-                          onClick={() => setJumlahBayar(String(Math.round(order.sisa_tagihan)))}
+                          onClick={() => setJumlahBayar(String(sisaTagihanPas))}
                           className="tombol tombol-aksen shrink-0 px-3 py-1.5 text-xs font-semibold"
                         >
                           Bayar Pas

@@ -657,6 +657,10 @@ select.field-input option {
   display: block;
 }
 
+:has(> .field-input:is(:user-invalid, .user-invalid-fallback)) ~ .field-error {
+  display: block;
+}
+
 .field-error {
   display: none;
   color: var(--field-invalid-text);

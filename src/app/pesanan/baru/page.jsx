@@ -134,11 +134,13 @@ export default function BuatPesananPage() {
     const alur = bangunAlurProses({ perlu_cuci: cuci, perlu_kering: kering, perlu_setrika: setrika });
 
     return {
-      total,
+      total: Math.round(total * 100) / 100,
       maxHari,
       alur,
     };
   }, [items, layananMap]);
+
+  const totalAdaPecahan = !Number.isInteger(preview.total);
 
   function addItemRow() {
     const defaultLay = layananKiloan[0] || layananList[0];
@@ -653,23 +655,28 @@ export default function BuatPesananPage() {
                     <input
                       id="bayar-awal"
                       type="number"
+                      inputMode={totalAdaPecahan ? 'decimal' : 'numeric'}
                       min="0"
-                      step="500"
+                      step={totalAdaPecahan ? '0.01' : '1'}
                       placeholder="0 bila belum bayar"
                       value={bayarAwal}
                       onChange={(e) => setBayarAwal(e.target.value)}
+                      data-error="bayar-awal-err"
                       className="field-input glass-input w-full rounded-xl border border-slate-900/15 px-3 py-2 text-slate-900 tabular-nums dark:border-white/20 dark:text-slate-100"
                     />
                     {preview.total > 0 ? (
                       <button
                         type="button"
-                        onClick={() => setBayarAwal(String(Math.round(preview.total)))}
+                        onClick={() => setBayarAwal(String(preview.total))}
                         className="tombol tombol-aksen shrink-0 px-3 py-1 text-xs font-semibold"
                       >
                         Lunas
                       </button>
                     ) : null}
                   </div>
+                  <span id="bayar-awal-err" className="field-error">
+                    Masukkan nominal minimal 0.
+                  </span>
                 </div>
 
                 <fieldset>

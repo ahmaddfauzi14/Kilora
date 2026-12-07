@@ -61,6 +61,11 @@ export default function PembayaranPage() {
     [unpaidOrders, selectedOrderId]
   );
 
+  const sisaTagihanPas = selectedOrder
+    ? Math.round(Number(selectedOrder.sisa_tagihan) * 100) / 100
+    : 0;
+  const sisaAdaPecahan = selectedOrder ? !Number.isInteger(sisaTagihanPas) : false;
+
   async function handleSubmit(e) {
     e.preventDefault();
     setPayError('');
@@ -221,8 +226,9 @@ export default function PembayaranPage() {
                 <input
                   id="bayar-nominal"
                   type="number"
-                  min="1"
-                  step="500"
+                  inputMode={sisaAdaPecahan ? 'decimal' : 'numeric'}
+                  min={sisaAdaPecahan ? '0.01' : '1'}
+                  step={sisaAdaPecahan ? '0.01' : '1'}
                   required
                   value={jumlahBayar}
                   onChange={(e) => setJumlahBayar(e.target.value)}
@@ -232,7 +238,7 @@ export default function PembayaranPage() {
                 {selectedOrder ? (
                   <button
                     type="button"
-                    onClick={() => setJumlahBayar(String(Math.round(selectedOrder.sisa_tagihan)))}
+                    onClick={() => setJumlahBayar(String(sisaTagihanPas))}
                     className="tombol tombol-aksen shrink-0 px-3 py-1.5 text-xs font-semibold"
                   >
                     Pas
